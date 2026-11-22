@@ -7,7 +7,7 @@ name = "swingtwin"
 version = "0.1.0"
 description = "Digital twin of a Crazyflie 2.1 Brushless carrying a cable-suspended payload (AE 541 capstone, KFUPM)"
 requires-python = ">=3.12,<3.13"
-authors = [{ name = "Bahaa Karawia" }, { name = "Amr Azazy" }]
+authors = [{ name = "Bahaa Karawia" }]
 license = "MIT AND GPL-3.0-only"
 license-files = ["LICENSE", "twin_core/firmware/COPYING"]
 readme = "README.md"

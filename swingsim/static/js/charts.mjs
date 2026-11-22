@@ -48,6 +48,7 @@ export class StripChart {
       legend.appendChild(item);
     }
     head.appendChild(legend);
+    this.legendItems = Object.fromEntries(Object.entries(this.valueEls).map(([k, v]) => [k, v.parentElement]));
     this.canvas = document.createElement('canvas');
     this.tip = document.createElement('div');
     this.tip.className = 'chart-tip';
@@ -81,6 +82,11 @@ export class StripChart {
     this.t.length = 0;
     for (const k in this.data) this.data[k].length = 0;
     this.dirty = true;
+  }
+
+  /** Hide the legend entries of series the server never sends (e.g. no twin attached). */
+  hideSeries(keys) {
+    for (const k of keys) if (this.legendItems[k]) this.legendItems[k].hidden = true;
   }
 
   setLevels(levels) {

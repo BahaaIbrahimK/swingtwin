@@ -173,10 +173,25 @@ function onHello(h) {
   showTarget();
 }
 
+// The digital-twin panels (identification, live swing estimate, swing guard) need a twin attached to
+// the server (SwingTwin). Without one, the server never sends `twin` / `twin_live`: hide those parts.
+let capsApplied = false;
+function applyCapabilities(t) {
+  capsApplied = true;
+  const hasTwin = 'twin' in t, hasLive = 'twin_live' in t;
+  $('twin-panel').hidden = !hasTwin;
+  for (const el of document.querySelectorAll('#live-panel .live-head, #live-panel .live-table, #live-panel .kv, #live-panel .guard')) el.hidden = !hasLive;
+  if (!hasLive) {
+    $('h-live').innerHTML = 'Recording <span class="h-note">flights in the drone\'s log format</span>';
+    charts.swing.hideSeries(['ex', 'ey']);
+  }
+}
+
 let lastPhase = null;
 function onTelemetry(t) {
   tel = t;
   telCount++;
+  if (!capsApplied) applyCapabilities(t);
   view.update(t);
   const sp = t.setpoint.active ? t.setpoint.pos : [null, null, null];
   charts.z.push(t.t, { z: t.state.pos[2], sp: sp[2] });

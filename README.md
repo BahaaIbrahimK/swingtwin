@@ -11,6 +11,10 @@ to the drone.
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
 ![Tests](https://img.shields.io/badge/tests-466%20passing-brightgreen.svg)
 
+<p align="center">
+  <img src="docs/media/swingsim_demo.gif" alt="SwingSim ground station: the simulated Crazyflie takes off, flies three moves with the bead swinging on its string, and lands" width="100%">
+</p>
+
 > **Status.** The complete twin runs end to end and is verified against a firmware-faithful simulator of
 > the drone that was built for this project (see [SwingSim](#swingsim-the-firmware-replica-simulator)).
 > Hardware integration with the real Crazyflie is under way; the flight scripts that collect the real data
@@ -27,7 +31,7 @@ to the drone.
 - [Quick start](#quick-start)
 - [Reproducing the results](#reproducing-the-results)
 - [Repository layout](#repository-layout)
-- [Authors](#authors) · [License](#license) · [Acknowledgements](#acknowledgements)
+- [License](#license) · [Acknowledgements](#acknowledgements)
 
 ---
 
@@ -191,30 +195,26 @@ its script, and every figure and table of the report is drawn by a script from s
 
 ## Repository layout
 
-| Path | Contents |
-|---|---|
-| `configs/` | every physical parameter with its source; values to be measured are marked `MEASURE` |
-| `twin_core/models/` | coupled 3-D dynamics, hybrid slack/taut cable, floor contact, rotors and motors, swing model |
-| `twin_core/firmware/` | replica of crazyflie-firmware 2026.08 (GPL-3.0, see [notice](twin_core/firmware/NOTICE.md)) |
-| `twin_core/sensors/`, `twin_core/sim/` | log schema and sensor models; 1 kHz simulator, virtual Crazyflie, cflib facade, recorder |
-| `twin_core/identification/` | payload mass from rotor speed; length, damping and hidden swing by Kalman-filter maximum likelihood |
-| `twin_core/estimation/` | live swing estimator, block aligner, NIS monitor |
-| `twin_core/surrogate/` | design of experiments, Gaussian processes, benchmark (polynomial, RBF, GP, boosted trees, NN ensembles) |
-| `twin_core/decision/` | routes and input shapers, forecasters, chance-constrained decision, trajectory upload |
-| `swingsim/` | browser ground station (WebSocket server + three.js front end) with the live-twin and identification panels |
-| `experiments/` | every result, report figures, laboratory flight scripts |
-| `tests/` | 466 tests: physics laws, hand-derived firmware values, agreement with hidden truth and with the real cflib API |
-| `docs/` | developer handbook, firmware facts, telemetry schema, write-ups, SysML model, laboratory checklist |
+```text
+swingtwin/
+├── configs/                   # every physical parameter with its source (MEASURE = to be measured)
+├── twin_core/
+│   ├── models/                # plant: 3-D dynamics, hybrid cable, contact, rotors, swing model
+│   ├── firmware/              # plant: replica of crazyflie-firmware 2026.08 (GPL-3.0, see NOTICE.md)
+│   ├── sensors/               # plant: IMU, rpm, estimate noise, log-block schema
+│   ├── sim/                   # plant: 1 kHz simulator, virtual Crazyflie, cflib facade, recorder
+│   ├── identification/        # twin Q1: mass from rotor speed; length, damping, hidden swing (Kalman ML)
+│   ├── estimation/            # twin Q2: live swing estimator, block aligner, NIS monitor
+│   ├── surrogate/             # twin Q3: DoE, Gaussian processes, five-family ML benchmark
+│   └── decision/              # twin Q4: shapers, forecasts, chance-constrained choice, trajectory upload
+├── swingsim/                  # browser ground station with the live-twin and identification panels
+├── experiments/               # every result and figure; flight_scripts/ for sim:// and radio://
+├── tests/                     # 466 tests
+└── docs/                      # handbook, firmware facts, telemetry schema, SysML model, lab checklist
+```
 
 Conventions: world frame x forward, y left, z up; attitude as a body-to-world quaternion; SI units inside
 the code.
-
-## Authors
-
-- **Bahaa Karawia**, PhD student, Aerospace Engineering, King Fahd University of Petroleum and Minerals
-- **Amr Azazy**, PhD student, Aerospace Engineering, King Fahd University of Petroleum and Minerals
-
-Developed for AE 541 *Digital Twin in Modern Engineering* (instructor: Dr Mohammad Irfan Alam).
 
 ## License
 
