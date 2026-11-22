@@ -147,7 +147,7 @@ supervisor), coupled with a three-dimensional hybrid model of the vehicle, cable
 the drone's own 100 Hz log blocks with firmware variable names, raw units and Crazyflie time stamps, and it
 exposes a facade of the Crazyflie Python library, so **a flight script written for the real drone runs on the
 simulator by changing only its address** from `radio://` to `sim://`. The simulator is also published on its
-own, as a separate repository, for use beyond this project.
+own, for use beyond this project: [SwingSim](https://github.com/BahaaIbrahimK/swingsim).
 
 ## Quick start
 
