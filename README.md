@@ -218,7 +218,7 @@ Developed for AE 541 *Digital Twin in Modern Engineering* (instructor: Dr Mohamm
 
 ## License
 
-The project is released under the [MIT License](LICENSE), with two exceptions:
+The project is released under the [MIT License](LICENSE), with two exceptions (see [NOTICE](NOTICE.md)):
 
 - `twin_core/firmware/` is a translation of Bitcraze's crazyflie-firmware and remains under the
   **GNU GPL-3.0** ([COPYING](twin_core/firmware/COPYING), [notice](twin_core/firmware/NOTICE.md)).

@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-Exceptions
-
-The files in twin_core/firmware/ are a Python translation of Bitcraze's
-crazyflie-firmware (Copyright (C) Bitcraze AB) and are licensed under the
-GNU General Public License, version 3. See twin_core/firmware/COPYING and
-twin_core/firmware/NOTICE.md.
-
-swingsim/static/vendor/three/ contains three.js, which is distributed under its
-own MIT license (swingsim/static/vendor/three/LICENSE).
