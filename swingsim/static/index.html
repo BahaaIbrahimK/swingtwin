@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwingSim Ground Station</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%233987e5' stroke-width='2'/%3E%3Ccircle cx='3' cy='3' r='2' fill='%23c3c2b7'/%3E%3Ccircle cx='13' cy='3' r='2' fill='%23c3c2b7'/%3E%3Ccircle cx='3' cy='13' r='2' fill='%23c3c2b7'/%3E%3Ccircle cx='13' cy='13' r='2' fill='%23c3c2b7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js",
+               "three/addons/": "./vendor/three/addons/" } }
+</script>
+<script type="module" src="js/app.mjs"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">SwingSim <span class="brand-sub">Crazyflie 2.1 Brushless &middot; <span id="uri">sim://cf21bl</span></span></div>
+  <div class="status">
+    <span class="pill" id="phase" data-level="neutral"><span class="pill-icon" aria-hidden="true"></span><span id="phase-text">CONNECTING</span></span>
+    <span class="fwstate" id="fwstate">supervisor &mdash; &middot; planner &mdash;</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="meter"><span class="meter-label">t</span><span class="num" id="simtime">0.000</span><span class="unit">s</span></div>
+  <div class="meter"><span class="meter-label">rate</span><span class="num" id="rtf">&mdash;</span><span class="unit">&times;</span></div>
+  <div class="badge" id="recbadge" hidden><span class="rec-dot" aria-hidden="true"></span>REC</div>
+  <div class="link" id="link" data-up="false"><span class="link-dot" aria-hidden="true"></span><span id="link-text">offline</span></div>
+</header>
+
+<main class="layout">
+  <section class="view" aria-label="3-D flight view">
+    <div id="scene"></div>
+    <div class="view-tools">
+      <div class="seg" role="group" aria-label="camera">
+        <button type="button" class="seg-btn" data-cam="orbit" aria-pressed="true">Orbit</button>
+        <button type="button" class="seg-btn" data-cam="side" aria-pressed="false">Side (x-z)</button>
+      </div>
+      <label class="check"><input type="checkbox" id="follow" checked> follow drone</label>
+    </div>
+    <div class="view-hint">Drag to orbit &middot; scroll to zoom &middot; <b>click the floor</b> to set the go-to target</div>
+    <div class="view-legend">
+      <span><i class="lg lg-sp"></i>setpoint</span>
+      <span><i class="lg lg-tgt"></i>go-to target</span>
+      <span><i class="lg lg-bead"></i>bead + trail</span>
+    </div>
+  </section>
+
+  <section class="charts" aria-label="strip charts">
+    <figure class="chart" id="chart-z"></figure>
+    <figure class="chart" id="chart-xy"></figure>
+    <figure class="chart" id="chart-swing"></figure>
+    <figure class="chart" id="chart-rpm"></figure>
+  </section>
+
+  <aside class="side">
+    <section class="panel" aria-labelledby="h-flight">
+      <h2 id="h-flight">Flight</h2>
+      <div class="row two">
+        <button type="button" class="btn" id="btn-arm">Arm</button>
+        <button type="button" class="btn" id="btn-disarm">Disarm</button>
+      </div>
+      <div class="row field-row">
+        <label>height<input class="num-in" id="to-h" type="number" value="1.00" step="0.05" min="0.1" max="2.5"><span class="unit">m</span></label>
+        <label>time<input class="num-in" id="to-t" type="number" value="2.5" step="0.5" min="0.5" max="30"><span class="unit">s</span></label>
+        <button type="button" class="btn primary" id="btn-takeoff">Take off</button>
+      </div>
+      <div class="row field-row goto">
+        <label>x<input class="num-in" id="go-x" type="number" value="0.50" step="0.05"><span class="unit">m</span></label>
+        <label>y<input class="num-in" id="go-y" type="number" value="0.00" step="0.05"><span class="unit">m</span></label>
+        <label>z<input class="num-in" id="go-z" type="number" value="1.00" step="0.05"><span class="unit">m</span></label>
+      </div>
+      <div class="row field-row">
+        <label>yaw<input class="num-in" id="go-yaw" type="number" value="0" step="5"><span class="unit">&deg;</span></label>
+        <label>time<input class="num-in" id="go-t" type="number" value="2.0" step="0.5" min="0.2" max="30"><span class="unit">s</span></label>
+        <button type="button" class="btn primary" id="btn-goto">Go to</button>
+      </div>
+      <div class="row two">
+        <button type="button" class="btn" id="btn-hold" title="go_to the current position (a plain HL stop() would cut the motors)">Hold</button>
+        <button type="button" class="btn" id="btn-land">Land</button>
+      </div>
+      <button type="button" class="btn estop" id="btn-estop" title="Supervisor emergency stop: motors off, the drone falls; reset to fly again (key: Esc)">
+        <span class="estop-icon" aria-hidden="true"></span>EMERGENCY STOP <kbd>Esc</kbd>
+      </button>
+    </section>
+
+    <section class="panel" aria-labelledby="h-live" id="live-panel">
+      <h2 id="h-live">Live twin <span class="h-note">swing estimate in flight (M4)</span></h2>
+      <div class="live-head">
+        <span class="pill small" id="live-pill" data-level="neutral"><span class="pill-icon" aria-hidden="true"></span><span id="live-state">NO DATA</span></span>
+        <span class="live-note" id="live-note">waiting for log rows</span>
+      </div>
+      <table class="twin-table live-table">
+        <thead><tr><th></th><th>twin &theta;&#770;</th><th>&plusmn; 2&sigma;</th><th>truth</th></tr></thead>
+        <tbody>
+          <tr><th>&theta;x</th><td class="num" id="lv-tx">&mdash;</td><td class="num" id="lv-sx">&mdash;</td><td class="num" id="lv-trx">&mdash;</td></tr>
+          <tr><th>&theta;y</th><td class="num" id="lv-ty">&mdash;</td><td class="num" id="lv-sy">&mdash;</td><td class="num" id="lv-try">&mdash;</td></tr>
+        </tbody>
+      </table>
+      <div class="kv"><span>NIS (2 s window)</span><span class="num" id="lv-nis">&mdash;</span></div>
+      <div class="kv"><span>latency mean &middot; p95</span><span class="num" id="lv-lat">&mdash;</span></div>
+      <div class="kv"><span>model</span><span class="num" id="lv-model">no identification</span></div>
+      <div class="guard">
+        <div class="row field-row guard-row">
+          <label class="check-inline"><input type="checkbox" id="guard-on" checked> swing guard</label>
+          <label>limit<input class="num-in" id="guard-limit" type="number" value="15" step="1" min="1" max="60"><span class="unit">&deg;</span></label>
+        </div>
+        <div class="guard-state" id="guard-state">&mdash;</div>
+        <div class="guard-alert" id="guard-alert" role="alert" hidden></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-payload">
+      <h2 id="h-payload">Payload <span class="h-note" id="payload-note">on the ground, disarmed</span></h2>
+      <div class="row field-row">
+        <label>mass<input class="num-in" id="pl-mass" type="number" value="12" step="1" min="1" max="40"><span class="unit">g</span></label>
+        <label>string<input class="num-in" id="pl-len" type="number" value="0.25" step="0.01" min="0.05" max="1"><span class="unit">m</span></label>
+      </div>
+      <div class="row two">
+        <button type="button" class="btn" id="btn-payload">Set bead</button>
+        <button type="button" class="btn" id="btn-nopayload">No payload</button>
+      </div>
+      <div class="kv"><span>current</span><span class="num" id="pl-current">&mdash;</span></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-sim">
+      <h2 id="h-sim">Simulation</h2>
+      <div class="row field-row">
+        <label class="grow">sensor noise
+          <select id="noise"><option value="none">none</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <div class="seg" role="group" aria-label="speed" id="speed">
+          <button type="button" class="seg-btn" data-speed="0.5">0.5&times;</button>
+          <button type="button" class="seg-btn" data-speed="1" aria-pressed="true">1&times;</button>
+          <button type="button" class="seg-btn" data-speed="2">2&times;</button>
+        </div>
+        <button type="button" class="btn" id="btn-pause">Pause</button>
+        <button type="button" class="btn" id="btn-reset" title="Reboot the virtual Crazyflie on the floor">Reset</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn rec" id="btn-rec"><span class="rec-dot" aria-hidden="true"></span><span id="rec-label">Record</span></button>
+      </div>
+      <div class="path" id="rec-path">not recording</div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-twin" id="twin-panel">
+      <h2 id="h-twin">Twin <span class="h-note">identification of the recorded flight</span></h2>
+      <div class="row two">
+        <button type="button" class="btn" id="btn-cal" title="Fly a no-payload hover and store it as the thrust calibration">Calibration hover</button>
+        <button type="button" class="btn" id="btn-ident" title="Identify payload mass and string length from the last recorded flight">Identify last flight</button>
+      </div>
+      <div class="twin-status" id="twin-status">no calibration yet</div>
+      <table class="twin-table" id="twin-table">
+        <thead><tr><th></th><th>twin estimate</th><th>&plusmn; 1&sigma;</th><th>truth</th></tr></thead>
+        <tbody>
+          <tr><th>mass</th><td class="num" id="id-mass">&mdash;</td><td class="num" id="id-mass-sd">&mdash;</td><td class="num" id="id-mass-true">&mdash;</td></tr>
+          <tr><th>length</th><td class="num" id="id-len">&mdash;</td><td class="num" id="id-len-sd">&mdash;</td><td class="num" id="id-len-true">&mdash;</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel readouts" aria-labelledby="h-tel">
+      <h2 id="h-tel">Telemetry</h2>
+      <div class="tel-grid" id="tel"></div>
+    </section>
+  </aside>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

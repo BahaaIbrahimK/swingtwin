@@ -1,0 +1,253 @@
+@startuml SwingTwin_02_bdd_structure
+' BDD-1  SwingTwin structure: context, the four ISO 23247 bands, and their blocks.
+' Content and sources: docs/sysml/SwingTwin_SysML_model.md, Sec. 3.
+' Preview only. In Cameo draw it as a SysML Block Definition Diagram.
+' Colours: white = implemented, orange = in development (Step 6 agents), grey = planned.
+hide circle
+hide empty methods
+hide empty fields
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam class {
+  BorderColor #006633
+  BackgroundColor #FFFFFF
+}
+
+package "00_Context" {
+  class SwingTwinContext <<block>>
+  class SwingTwinSystem <<block>>
+  class Operator <<actor>>
+  class LabEnvironment <<block>> {
+    g : m/s^2 = 9.81
+    airDensity : kg/m^3 = 1.2
+    flightVolume = 4 m x 4 m x 2.5 m
+  }
+  class GroundTruthRig <<block>> #EEEEEE {
+    camera : 120-240 fps
+    scale : 0.01 g
+    validation only, never read by the twin
+  }
+}
+
+SwingTwinContext *-- "1" SwingTwinSystem : system
+SwingTwinContext *-- "1" Operator : operator
+SwingTwinContext *-- "1" LabEnvironment : environment
+SwingTwinContext *-- "0..1" GroundTruthRig : groundTruth
+
+package "OME - the asset" {
+  class ObservableElement <<block>>
+  class Crazyflie21Brushless <<block>> {
+    radioURI : String
+    firmwareVersion = 2026.08
+  }
+  class Airframe <<block>> {
+    mass m_q : kg = 0.047, MEASURE
+    inertia J : kg m^2 = diag 3.3, 3.6, 5.9 e-5
+    armLength : m = 0.050
+    bodyDrag D : kg/s = 0.0216, 0.0216, 0.0248
+    legHeight : m = 0.025, MEASURE
+  }
+  class Rotor <<block>> {
+    thrustCoeffs c1..c3 : N = -0.0433, 0.5618, -0.2301
+    omegaRef : rad/s = 2900
+    motorTimeConstant : s = 0.05
+    thrustCap : N = 0.20
+    idleThrust = 7000 of 65535
+  }
+  class Battery <<block>> {
+    capacity : mAh = 350
+    vbatLow : V = 3.35
+  }
+  class Hook <<block>> {
+    attachOffset r_a : m = 0, 0, -0.015, MEASURE
+  }
+  class CableString <<block>> {
+    length L : m = 0.25, truth only
+    pivotDamping c : N m s = 1e-4
+  }
+  class PayloadBead <<block>> {
+    mass m_p : kg = 0.012, truth only
+    radius : m = 0.0075
+    dragCoeff k : kg/m = 5e-5
+  }
+  class LocoAnchors <<block>> {
+    count = 8
+    rangingAccuracy : m = 0.10
+  }
+}
+
+package "DCDC - sense and act" {
+  class DataCollectionDeviceControl <<block>>
+  class IMU_BMI088 <<block>> {
+    readRate : Hz = 1000
+    accLowPass : Hz = 30
+    gyroLowPass : Hz = 80
+  }
+  class ESC_DShot <<block>> {
+    protocol = bidirectional DShot300
+    poles = 12
+    invalidRpm = 65535
+  }
+  class LocoDeck <<block>>
+  class CrazyflieFirmware <<block>> {
+    version = 2026.08, 54f31e2
+    controller = PID
+    positionRate : Hz = 100
+    hlCommanderRate : Hz = 100
+    supervisorRate : Hz = 25
+    trajectoryMemory : B = 4096
+  }
+  class Stabilizer <<block>>
+  class ControllerPID <<block>>
+  class PowerDistribution <<block>>
+  class HLCommander <<block>>
+  class Planner <<block>>
+  class Supervisor <<block>>
+  class LogSubsystem <<block>> {
+    maxBlockBytes = 26
+    maxBlocks = 16
+  }
+  class ParamSubsystem <<block>>
+  class Crazyradio <<block>>
+  class CflibBridge <<block>> {
+    cflibVersion = 0.1.34
+    logPeriod : ms = 10
+  }
+  class FlightScript <<block>>
+}
+
+package "Core - the twin" {
+  class TwinCore <<block>>
+  class ModelConfig <<block>>
+  class FlightDynamicsModel <<block>> {
+    states = 23
+    step : s = 0.001
+  }
+  class CablePendulumModel <<block>>
+  class SensorModels <<block>>
+  class FirmwareReplica <<block>>
+  class Simulator <<block>>
+  class CflibFacade <<block>>
+  class ManoeuvreDesigner <<block>>
+  class FlightStorage <<block>>
+  class Identification <<block>>
+  class WindowDetector <<block>> {
+    settle : s = 6
+    minHover : s = 4
+    vMax : m/s = 0.10
+  }
+  class MassIdentifier <<block>>
+  class SwingIdentifier <<block>>
+  class OfflineSwingSmoother <<block>>
+  class LiveSwingEstimator <<block>> #FFE8CC {
+    rate : Hz = 100
+  }
+  class Surrogate <<block>> #FFE8CC
+  class DecisionLayer <<block>> {
+    thetaLim : deg = 15
+    aMax : m/s^2 = 2
+    nMin = 1.5
+    confidence = 0.95
+  }
+  class ScoringMetrics <<block>>
+  class InputShaper <<block>>
+  class Forecaster <<block>>
+  class GoNoGoEvaluator <<block>> #FFE8CC
+  class RouteOptimizer <<block>> #FFE8CC
+  class TrajectoryUploader <<block>> #FFE8CC
+  class SwingGuard <<block>> #FFE8CC
+  class TimeSeriesStore <<block>> #EEEEEE
+}
+
+package "User - who acts" {
+  class UserEntity <<block>>
+  class SwingSimGroundStation <<block>> {
+    telemetryRate : Hz = 50
+    port = 8765
+  }
+  class SimSession <<block>>
+  class SwingSimServer <<block>>
+  class WebFrontEnd <<block>>
+  class TwinHookup <<block>>
+  class OperatorConsole <<block>> #FFE8CC
+  class Dashboard <<block>> #EEEEEE
+}
+
+SwingTwinSystem *-- "1" ObservableElement : ome
+SwingTwinSystem *-- "1" DataCollectionDeviceControl : dcdc
+SwingTwinSystem *-- "1" TwinCore : core
+SwingTwinSystem *-- "1" UserEntity : user
+
+ObservableElement *-- "1" Crazyflie21Brushless : vehicle
+ObservableElement *-- "1" CableString : string
+ObservableElement *-- "1" PayloadBead : bead
+ObservableElement *-- "1" LocoAnchors : anchors
+Crazyflie21Brushless *-- "1" Airframe : airframe
+Crazyflie21Brushless *-- "4" Rotor : rotor
+Crazyflie21Brushless *-- "1" Battery : battery
+Crazyflie21Brushless *-- "1" Hook : hook
+
+DataCollectionDeviceControl *-- "1" IMU_BMI088 : imu
+DataCollectionDeviceControl *-- "4" ESC_DShot : esc
+DataCollectionDeviceControl *-- "1" LocoDeck : locoDeck
+DataCollectionDeviceControl *-- "1" CrazyflieFirmware : firmware
+DataCollectionDeviceControl *-- "1" Crazyradio : radio
+DataCollectionDeviceControl *-- "1" CflibBridge : bridge
+DataCollectionDeviceControl *-- "0..1" FlightScript : script
+CrazyflieFirmware *-- Stabilizer : stabilizer
+CrazyflieFirmware *-- ControllerPID : controller
+CrazyflieFirmware *-- PowerDistribution : power
+CrazyflieFirmware *-- HLCommander : hl
+CrazyflieFirmware *-- Planner : planner
+CrazyflieFirmware *-- Supervisor : supervisor
+CrazyflieFirmware *-- LogSubsystem : log
+CrazyflieFirmware *-- ParamSubsystem : param
+
+TwinCore *-- ModelConfig : config
+TwinCore *-- FlightDynamicsModel : flightDynamics
+TwinCore *-- CablePendulumModel : pendulum
+TwinCore *-- SensorModels : sensors
+TwinCore *-- FirmwareReplica : firmwareReplica
+TwinCore *-- Simulator : simulator
+TwinCore *-- ManoeuvreDesigner : designer
+TwinCore *-- FlightStorage : storage
+TwinCore *-- Identification : identification
+TwinCore *-- LiveSwingEstimator : liveEstimator
+TwinCore *-- Surrogate : surrogate
+TwinCore *-- DecisionLayer : decision
+TwinCore *-- "0..1" TimeSeriesStore : tsdb
+Simulator *-- CflibFacade : facade
+Identification *-- WindowDetector : windows
+Identification *-- MassIdentifier : mass
+Identification *-- SwingIdentifier : swing
+Identification *-- OfflineSwingSmoother : smoother
+DecisionLayer *-- ScoringMetrics : metrics
+DecisionLayer *-- InputShaper : shaper
+DecisionLayer *-- Forecaster : forecaster
+DecisionLayer *-- GoNoGoEvaluator : goNoGo
+DecisionLayer *-- RouteOptimizer : optimizer
+DecisionLayer *-- TrajectoryUploader : uploader
+DecisionLayer *-- SwingGuard : guard
+
+UserEntity *-- SwingSimGroundStation : gcs
+UserEntity *-- OperatorConsole : console
+UserEntity *-- "0..1" Dashboard : dashboard
+SwingSimGroundStation *-- SimSession : session
+SwingSimGroundStation *-- SwingSimServer : server
+SwingSimGroundStation *-- WebFrontEnd : frontEnd
+SwingSimGroundStation *-- TwinHookup : twinHookup
+
+' the twin's models stand for blocks of the asset (references, not parts)
+FlightDynamicsModel ..> Crazyflie21Brushless : <<trace>> models
+CablePendulumModel ..> CableString : <<trace>> models
+FirmwareReplica ..> CrazyflieFirmware : <<trace>> replicates 2026.08
+CflibFacade ..> CflibBridge : <<trace>> same API
+
+legend right
+  white: implemented and tested in simulation
+  orange: in development (Step 6 agents)
+  grey: planned, not started
+endlegend
+
+@enduml

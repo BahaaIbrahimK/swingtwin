@@ -1,0 +1,53 @@
+@startuml SwingTwin_06_act_twin_loop
+' ACT-1  The twin loop: assimilate -> predict -> decide -> act (AE 541 Module 01a), mapped to the code.
+' Actions A1..A20 with code and status: docs/sysml/SwingTwin_SysML_model.md, Sec. 5.3.
+' Status: [dev] = in development (Step 6 agents); everything else is implemented in simulation.
+skinparam shadowing false
+skinparam activity {
+  BorderColor #006633
+}
+
+|DCDC|
+start
+repeat
+  :A1 sample sensors at 1 kHz, filter, estimate state;
+  :A2 send log blocks imu, mot, att, kin at 100 Hz;
+  |Core - Assimilate|
+  :A3 convert to SI (to_si);
+  :A4 align blocks on the Crazyflie clock (merge_blocks);
+  if (flight phase?) then (pick-up hover)
+    :A5 detect the hover window (detect_windows);
+    :A6 identify payload mass (estimate_payload_mass);
+    :A7 identify L and b, reconstruct the swing (identify_flight);
+    note right: output: PayloadBelief = D_t
+    |Core - Predict|
+    :A9 sample the belief (PayloadBelief.sample);
+    :A10 forecast each candidate route\nexact: simulate_outcome, fast: surrogate [dev];
+    :A11 peak-swing 90 % interval and delivery time (SwingForecast);
+    |Core - Decide|
+    :A12 thrust-margin check, CB-13 [dev];
+    if (A13 margin ok and an admissible route exists? [dev]) then (GO)
+      :A14 choose pi* = argmin E[t_del], CB-14 [dev];
+      |User|
+      :A20 show the decision and forecast, operator confirms;
+      |Core - Act|
+      :A16 upload and start the trajectory, or go_to [dev upload];
+    else (NO-GO)
+      |Core - Act|
+      :A18 land and refuse the payload, report the reason [dev];
+    endif
+  else (in flight)
+    :A8 live swing estimate with sigma, NIS check [dev];
+    |Core - Decide|
+    if (A15 abs(theta_hat) + 2 sigma > theta_lim or NIS failed? [dev]) then (yes)
+      |Core - Act|
+      :A17 hold = go_to the current position estimate;
+    else (no)
+    endif
+  endif
+  |Core - Act|
+  :A19 log the decision and the command (t_cf_ms, source, reason);
+repeat while (D_t carried forward: still flying or next pick-up?) is (yes) not (no)
+stop
+
+@enduml

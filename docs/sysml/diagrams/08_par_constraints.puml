@@ -1,0 +1,171 @@
+@startuml SwingTwin_08_par_constraints
+' PAR-1  Constraint blocks CB-01..CB-19 and their bindings to value properties.
+' Equations, units, sources and tests: docs/sysml/SwingTwin_SysML_model.md, Sec. 6.
+' Preview only: drawn as a class diagram. In Cameo, use constraint blocks (constraint property
+' instances) on a SysML Parametric Diagram owned by SwingTwinSystem, and binding connectors.
+' Physics constraints bind to the asset's TRUE values; twin constraints bind to the ESTIMATES.
+hide circle
+hide empty methods
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam class {
+  BorderColor #006633
+  BackgroundColor<<constraint>> #F4FAF6
+}
+
+package "Value properties (Sec. 3)" {
+  class "environment : LabEnvironment" as ENV <<block>> {
+    g : m/s^2 = 9.81
+  }
+  class "airframe : Airframe" as AF <<block>> {
+    mass m_q : kg = 0.047
+    inertia J : kg m^2
+    bodyDrag D : kg/s
+  }
+  class "rotor : Rotor [4]" as ROT <<block>> {
+    thrustCoeffs c1, c2, c3 : N
+    omegaRef : rad/s = 2900
+    thrustCap : N = 0.20
+  }
+  class "string : CableString" as STR <<block>> {
+    length L : m = 0.25 truth
+    pivotDamping c : N m s
+  }
+  class "bead : PayloadBead" as BEAD <<block>> {
+    mass m_p : kg = 0.012 truth
+  }
+  class "belief : PayloadBelief" as BEL <<block>> {
+    mass m_p_hat, mass_std : kg
+    length L_hat, length_std : m
+    damping b_hat, damping_std : 1/s
+  }
+  class "decision : DecisionLayer" as DEC <<block>> {
+    thetaLim : deg = 15
+    aMax : m/s^2 = 2
+    nMin = 1.5
+    confidence = 0.95
+  }
+}
+
+package "Physics (true values)" {
+  class "CB-01 MovingPivotPendulum" as CB01 <<constraint>> {
+    {field} L theta_dd = -g sin(theta) - xa_dd cos(theta) - za_dd sin(theta) - c/(m_p L) theta_d
+  }
+  class "CB-02 CableTension" as CB02 <<constraint>> {
+    {field} T = m_p (g cos(theta) - xa_dd sin(theta) + za_dd cos(theta) + L theta_d^2)
+    {field} valid only while T > 0
+  }
+  class "CB-03 VehicleDynamics" as CB03 <<constraint>> {
+    {field} m_q xq_dd = f sin(phi) + T sin(theta)
+    {field} m_q zq_dd = f cos(phi) - m_q g - T cos(theta)
+    {field} J phi_dd = tau
+  }
+  class "CB-04 RotorThrust" as CB04 <<constraint>> {
+    {field} F_i = c1 x + c2 x^2 + c3 x^3,  x = Omega_i / omega_ref
+    {field} capped at 0.20 N per motor
+  }
+  class "CB-05 FreeSupportFrequency" as CB05 <<constraint>> {
+    {field} omega_f^2 = g (1 + mu) / L,  mu = m_p / m_q
+    {field} nominal 7.02 rad/s, ruler value 6.26 rad/s
+  }
+  class "CB-19 ThrustToWeight" as CB19 <<constraint>> {
+    {field} n = F_max / ((m_q + m_p) g)
+    {field} nominal 1.74 bare, 1.38 with 12 g
+  }
+}
+
+package "Twin (estimates)" {
+  class "CB-06 HoverThrustBalance" as CB06 <<constraint>> {
+    {field} sum F(Omega_i) = (m_q + m_p) (g + a_z)
+  }
+  class "CB-07 ThrustCalibration" as CB07 <<constraint>> {
+    {field} kappa = m_q g_eff / F0_mean
+  }
+  class "CB-08 CalibratedRatioMass" as CB08 <<constraint>> {
+    {field} r = (Fp_mean / F0_mean) (g + az0) / (g + azp)
+    {field} m_p_hat = m_q (r - 1)
+    {field} sigma_mp = hypot((r - 1) sigma_mq, m_q sigma_r)
+  }
+  class "CB-09 SwingMeasurementModel" as CB09 <<constraint>> {
+    {field} theta_dd = -omega_f^2 (theta + tilt) - b theta_d + D/(m_q L) v
+    {field} y = mu g (theta + tilt) - (D / m_q) v + bias
+  }
+  class "CB-10 LengthUncertainty" as CB10 <<constraint>> {
+    {field} sigma_L_tot = hypot(sigma_L, L sigma_mu / (1 + mu))
+  }
+  class "CB-11 InputShaper" as CB11 <<constraint>> {
+    {field} K = exp(-zeta pi / sqrt(1 - zeta^2)),  T_d = 2 pi / (omega_n sqrt(1 - zeta^2))
+    {field} ZV: A = 1, K over (1 + K) at 0, T_d/2
+    {field} ZVD: A = 1, 2K, K^2 over (1 + K)^2 at 0, T_d/2, T_d
+  }
+  class "CB-12 ShaperRobustness" as CB12 <<constraint>> {
+    {field} V_ZV = abs(cos(pi r / 2)),  V_ZVD = cos(pi r / 2)^2
+    {field} r = omega_true / omega_design = sqrt(1 + e_L)
+  }
+  class "CB-13 GoNoGo" as CB13 <<constraint>> {
+    {field} (m_q + m_p_hat + 2 sigma_mp) g / F_max <= 1 / n_min
+    {field} exists pi: Pr(theta_max <= theta_lim | D_t) >= 0.95, abs(a_cmd) <= a_max
+  }
+  class "CB-14 RouteTiming" as CB14 <<constraint>> {
+    {field} pi* = argmin E[t_del(pi)] over admissible pi
+  }
+  class "CB-15 DeliveryMetrics" as CB15 <<constraint>> {
+    {field} theta_tot = atan(hypot(tan(theta_x), tan(theta_y)))
+    {field} t_del: within 0.10 m of the goal and 2 deg of vertical from then on
+  }
+  class "CB-16 DampingMapping" as CB16 <<constraint>> {
+    {field} c = b m_p L^2
+  }
+  class "CB-17 LatencyBudget" as CB17 <<constraint>> {
+    {field} t_e2e = dt_sample + dt_up + dt_align + dt_est + dt_dec + dt_down
+    {field} t_e2e <= 2 pi sqrt(L / g) / 10 = 100 ms
+  }
+  class "CB-18 NISConsistency" as CB18 <<constraint>> {
+    {field} eps_k = nu_k^T S_k^-1 nu_k inside the 95 % chi-square bounds
+  }
+}
+
+' ---- bindings (binding connectors in Cameo)
+ENV .. CB01 : g
+ENV .. CB02 : g
+ENV .. CB03 : g
+ENV .. CB05 : g
+ENV .. CB13 : g
+ENV .. CB19 : g
+AF .. CB03 : m_q, J
+AF .. CB05 : m_q
+AF .. CB06 : m_q
+AF .. CB07 : m_q (weighed)
+AF .. CB08 : m_q, sigma_mq
+AF .. CB13 : m_q
+AF .. CB19 : m_q
+ROT .. CB04 : c1..c3, omega_ref
+ROT .. CB13 : F_max = 4 x thrustCap
+ROT .. CB19 : F_max
+STR .. CB01 : L, c
+STR .. CB02 : L
+STR .. CB05 : L
+BEAD .. CB01 : m_p
+BEAD .. CB02 : m_p
+BEAD .. CB05 : m_p
+BEAD .. CB19 : m_p
+CB04 .. CB06 : F(Omega_i)
+CB06 .. CB07 : F0_mean
+CB06 .. CB08 : Fp_mean
+CB07 .. CB08 : calibration
+CB08 .. BEL : m_p_hat, sigma_mp
+CB09 .. BEL : L_hat, b_hat
+CB10 .. BEL : length_std
+BEL .. CB11 : omega_n from CB-05 with L_hat, m_p_hat
+BEL .. CB13 : m_p_hat, sigma_mp
+BEL .. CB16 : b_hat, m_p_hat, L_hat
+CB11 .. CB12 : design omega_n
+CB15 .. CB14 : t_del
+CB13 .. CB14 : admissible set
+DEC .. CB13 : nMin, thetaLim, aMax
+DEC .. CB14 : routes
+STR .. CB17 : L
+CB18 .. DEC : NIS flag
+
+@enduml

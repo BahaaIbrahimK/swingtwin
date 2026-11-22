@@ -1,0 +1,69 @@
+@startuml SwingTwin_07_sd_delivery
+' SD-1  One delivery: operator, ground station, twin, radio bridge, drone.
+' Message list and status: docs/sysml/SwingTwin_SysML_model.md, Sec. 5.4.
+' [dev] = in development (Step 6 agents); [planned] = not started; the rest runs in SwingSim today.
+' Commands from gcs or twin reach cf through the bridge (cflib); the hop is drawn for arming,
+' take-off and the trajectory, and omitted for the other commands.
+' SwingSim flies the virtual drone; on the real drone the same commands come from the flight script.
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+autonumber
+
+actor "Operator" as op
+participant "gcs : SwingSimGroundStation" as gcs
+participant "twin : TwinCore" as twin
+participant "bridge : CflibBridge" as bridge
+participant "cf : Crazyflie21Brushless\n(firmware 2026.08)" as cf
+
+op -> gcs : attach payload (on the ground, disarmed)
+op -> gcs : arm
+gcs -> bridge : supervisor.send_arming_request(True)
+bridge -> cf : CMD_ARM_SYSTEM
+cf --> gcs : ARMING, then ARMED (4 rpm in 1000-3500 for 200 ms)
+op -> gcs : take off 1.0 m in 2.5 s
+gcs -> bridge : high_level_commander.takeoff(1.0, 2.5)
+bridge -> cf : takeoff2
+note over cf, twin
+  From here until the end the drone streams the four log blocks
+  (imu, mot, att, kin) every 10 ms with t_cf_ms: IF-01..IF-08.
+end note
+loop pick-up hover: settle >= 6 s, then a steady window >= 4 s
+  cf -> bridge : log rows, 100 Hz
+  bridge -> twin : rows (flight record / telemetry)
+end
+opt identification nudge
+  gcs -> cf : go_to 0.25 m in 1.2 s, and back
+end
+twin -> twin : detect_windows, estimate_payload_mass,\nSwingIdentifier.fit -> PayloadBelief\n(today after landing: Identify last flight; in the air [planned])
+op -> gcs : deliver to the goal
+gcs -> twin : request route
+twin -> twin : forecast candidate routes (surrogate, <= 1-2 s) [dev]\nGO/NO-GO: thrust margin + Pr(peak swing <= 15 deg) >= 0.95 [dev]
+alt NO-GO
+  twin --> gcs : NO-GO and the reason (thrust margin or swing risk) [dev]
+  gcs -> cf : land(0, max(3 s, 4 s per metre))
+else GO
+  twin --> gcs : GO, pi*, forecast: peak swing 90 % interval, delivery time [dev]
+  op -> gcs : confirm
+  twin -> bridge : upload Poly4D trajectory (<= 31 pieces) and start it [dev]
+  bridge -> cf : trajectory pieces, start
+  loop every 10 ms in flight
+    cf -> bridge : log rows
+    bridge -> twin : rows
+    twin -> twin : live swing estimate theta_hat +/- sigma, NIS [dev]
+    opt abs(theta_hat) + 2 sigma > 15 deg, or NIS fails
+      twin -> cf : hold = go_to(current position estimate), via the bridge [dev]
+      twin --> gcs : guard alert [dev]
+    end
+  end
+  cf --> gcs : route finished; payload settles (t_del)
+  gcs -> cf : land(0, max(3 s, 4 s per metre))
+end
+cf --> gcs : LANDING, MOTORS IDLE, LANDED (+2 s), DISARMED (+3 s)
+gcs -> gcs : stop recording: flight folder (io_flight),\nidentification.json, decision log
+break emergency stop, at any step
+  op -> gcs : emergency stop (button or Esc)
+  gcs -> cf : supervisor.send_emergency_stop
+  cf --> gcs : LOCKED (reboot required)
+end
+
+@enduml

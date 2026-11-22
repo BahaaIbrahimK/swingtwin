@@ -1,0 +1,13 @@
+{
+  "scenarios": 13,
+  "samples_per_scenario": 40,
+  "go_agreement": 0.9230769230769231,
+  "p_exceed_abs_error_mean": 0.010903846153846151,
+  "p_exceed_abs_error_max": 0.08725000000000002,
+  "p95_abs_error_mean_deg": 0.3500680030986873,
+  "p95_abs_error_max_deg": 0.7309127514258265,
+  "peak_rmse_per_sample_noise_free_deg": 0.436356397533902,
+  "deliv_p90_abs_error_mean_s": 0.16003085428810357,
+  "exact_wall_s_per_scenario_mean": 119.36693390762397,
+  "surrogate_s_per_scenario_mean": 0.002494504153728485
+}

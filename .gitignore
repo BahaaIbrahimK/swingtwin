@@ -1,0 +1,16 @@
+# environments
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# raw flight data and videos stay out of git (small samples go in data/sample/)
+data/raw/
+data/sim/
+*.mp4
+*.mov
+
+# secrets
+.env

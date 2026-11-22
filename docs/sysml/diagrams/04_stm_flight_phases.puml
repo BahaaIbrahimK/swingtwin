@@ -1,0 +1,64 @@
+@startuml SwingTwin_04_stm_flight_phases
+' SM-1  Flight phases of the Crazyflie 2.1 Brushless (supervisor + planner), firmware 2026.08.
+' Phases as reported by CrazyflieSim.phase(); transitions T1..T23 with sources and tests:
+' docs/sysml/SwingTwin_SysML_model.md, Sec. 5.1. Facts: docs/hl_commander_facts.md (S1, S2, S4).
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BorderColor #006633
+}
+
+state "DISARMED" as DISARMED : supervisor: not initialised,\npre-flight checks, reset\nmotors stopped
+state "ARMING" as ARMING : motors spin up to idle
+state "ARMED" as ARMED : ready to fly\nidle thrust 7000 (1000-3500 rpm)
+state "FLYING" as FLYING : supervisor flying, planner FLYING\ntake-off, go_to, hold, trajectory
+state "LANDING" as LANDING : planner LANDING
+state "MOTORS IDLE" as MOTORS_IDLE : planner IDLE, null setpoint\nidle thrust: an airborne drone falls
+state "LANDED" as LANDED : idle thrust, can take off again
+state "LEVEL OUT" as LEVEL_OUT : commander watchdog warning\nlevel, hold altitude
+state "LOCKED" as LOCKED #FFDDDD
+LOCKED : motors stopped\nreboot required
+state "CRASHED" as CRASHED #FFDDDD
+CRASHED : motors stopped
+
+[*] --> DISARMED : T1 boot / pre-flight checks pass
+DISARMED --> ARMING : T2 arming request\n[pre-flight checks passed, not tumbled]
+ARMING --> ARMED : T3 [4 rpm in 1000-3500 for 200 ms]
+ARMING --> DISARMED : T4 [tumbled or spin-up > 2 s] or disarm
+ARMED --> DISARMED : T5 [30 s without flying] or disarm
+ARMED --> FLYING : T6 takeoff2(h, T) [planner IDLE]\n/ any motor above idle
+FLYING --> FLYING : T7 go_to2, hold = go_to(current estimate),\nuploaded trajectory / replan from setpoint
+FLYING --> LANDING : T8 land2(h, T)
+LANDING --> MOTORS_IDLE : T9 [land plan finished]\n/ planner IDLE, idle thrust
+FLYING --> MOTORS_IDLE : T10 stop() / null setpoint\nNEVER used as hold
+MOTORS_IDLE --> LANDED : T11 [no motor above idle for 2 s]
+MOTORS_IDLE --> FLYING : T12 takeoff2 or go_to
+LANDED --> FLYING : T13 takeoff2 [within 3 s]
+LANDED --> DISARMED : T14 [3 s landing timeout] or disarm\n/ reset, motors stop
+FLYING --> LEVEL_OUT : T15 [setpoint older than 0.5 s]
+LEVEL_OUT --> FLYING : T16 [fresh setpoint]
+LEVEL_OUT --> LOCKED : T17 [setpoint older than 2 s,\ntumbled or emergency stop]
+FLYING --> LOCKED : T18 emergency stop (latched)\nor motors not responding
+ARMED --> LOCKED : T18 emergency stop
+LANDING --> LOCKED : T18 emergency stop
+MOTORS_IDLE --> LOCKED : T18 emergency stop
+FLYING --> CRASHED : T19 [tumbled: acc.z < 0.5 g for 1 s\nor < -0.2 g for 0.1 s] / motors off
+CRASHED --> DISARMED : T20 crash recovery [not tumbled]
+CRASHED --> LOCKED : T21 emergency stop
+FLYING --> DISARMED : T22 disarm in flight / motors stop
+LOCKED --> DISARMED : T23 reboot (SwingSim reset)
+
+note right of FLYING
+  Hold must be a go_to to the current
+  position estimate (REQ-SAF-04).
+  While the supervisor does not allow
+  flight, HL commands return EBUSY.
+end note
+
+note bottom of LANDED
+  After a landing: MOTORS IDLE at once,
+  LANDED 2 s later, DISARMED 3 s after that.
+  Land slowly: max(3 s, 4 s per metre) (REQ-SAF-05).
+end note
+
+@enduml

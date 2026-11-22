@@ -1,0 +1,341 @@
+@startuml SwingTwin_01_requirements
+' SwingTwin - requirements diagram (req). Generated from docs/sysml/requirements.csv
+' by docs/sysml/build_requirements.py. Do not edit by hand.
+' Full text, rationale and traceability: docs/sysml/SwingTwin_SysML_model.md, Sec. 2.
+' Boxes show id, name and verification status; arrows are deriveReqt (derived -> source).
+hide circle
+hide empty methods
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor<<requirement>> #FFFFFF
+  BorderColor<<requirement>> #006633
+}
+
+package "Stakeholder requirements" as PKG_STK {
+  class "STK-01\nPer-delivery decision" as STK_01 <<requirement>> {
+    {field} status: via derived
+  }
+  class "STK-02\nSafe operation with a thin thrust margin" as STK_02 <<requirement>> {
+    {field} status: via derived
+  }
+  class "STK-03\nTrustworthy predictions" as STK_03 <<requirement>> {
+    {field} status: via derived
+  }
+  class "STK-04\nA digital twin, not a shadow" as STK_04 <<requirement>> {
+    {field} status: via derived
+  }
+  class "STK-05\nReproducible by someone else" as STK_05 <<requirement>> {
+    {field} status: via derived
+  }
+  class "STK-06\nCourse capstone content" as STK_06 <<requirement>> {
+    {field} status: via derived
+  }
+}
+
+package "Twin properties (course definition)" as PKG_TWN {
+  class "REQ-TWN-01\nIndividualised" as REQ_TWN_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-TWN-02\nSynchronised" as REQ_TWN_02 <<requirement>> {
+    {field} status: partly verified (automated)
+  }
+  class "REQ-TWN-03\nPredictive" as REQ_TWN_03 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-TWN-04\nActionable (return arrow)" as REQ_TWN_04 <<requirement>> {
+    {field} status: verified (automated)
+  }
+}
+
+package "Decision and return arrow" as PKG_DEC {
+  class "REQ-DEC-01\nGO / NO-GO" as REQ_DEC_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-DEC-02\nFastest safe route" as REQ_DEC_02 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-DEC-03\nIn-flight swing guard" as REQ_DEC_03 <<requirement>> {
+    {field} status: partly verified (automated)
+  }
+  class "REQ-DEC-04\nInput shaping from the identified mode" as REQ_DEC_04 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-DEC-05\nUploadable route" as REQ_DEC_05 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-DEC-06\nDecision value (trade study)" as REQ_DEC_06 <<requirement>> {
+    {field} status: partly verified (automated)
+  }
+  class "REQ-DEC-07\nDecision and command log" as REQ_DEC_07 <<requirement>> {
+    {field} status: partly verified (automated)
+  }
+}
+
+package "Latency budget" as PKG_LAT {
+  class "REQ-LAT-01\nIn-flight latency <= 100 ms" as REQ_LAT_01 <<requirement>> {
+    {field} status: partly verified (automated)
+  }
+  class "REQ-LAT-02\nPre-flight decision <= 1-2 s" as REQ_LAT_02 <<requirement>> {
+    {field} status: partly verified (automated)
+  }
+}
+
+package "Fidelity budget" as PKG_FID {
+  class "REQ-FID-01\nEffective length within +/-10 %" as REQ_FID_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-FID-02\nPayload mass within +/-10 % (about +/-1 g)" as REQ_FID_02 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-FID-03\nSwing angle RMS error <= 3 deg" as REQ_FID_03 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-FID-04\nCalibrated prediction intervals" as REQ_FID_04 <<requirement>> {
+    {field} status: partly verified (automated)
+  }
+}
+
+package "Synchronisation budget" as PKG_SYN {
+  class "REQ-SYN-01\n100 Hz telemetry without hidden gaps" as REQ_SYN_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-SYN-02\nLive estimator at 100 Hz" as REQ_SYN_02 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-SYN-03\nRe-identification at every pick-up" as REQ_SYN_03 <<requirement>> {
+    {field} status: partly verified (automated)
+  }
+}
+
+package "Safety" as PKG_SAF {
+  class "REQ-SAF-01\nThrust margin" as REQ_SAF_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-SAF-02\nCommanded acceleration <= 2 m/s^2" as REQ_SAF_02 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-SAF-03\nSwing <= 15 deg for planned manoeuvres" as REQ_SAF_03 <<requirement>> {
+    {field} status: partly verified (automated)
+  }
+  class "REQ-SAF-04\nHold is a go_to, never stop()" as REQ_SAF_04 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-SAF-05\nSlow landing" as REQ_SAF_05 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-SAF-06\nEmergency stop" as REQ_SAF_06 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-SAF-07\nPayload changed only on the ground" as REQ_SAF_07 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-SAF-08\nFlight-volume limit" as REQ_SAF_08 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-SAF-09\nArming before flight" as REQ_SAF_09 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-SAF-10\nLab safety measures" as REQ_SAF_10 <<requirement>> {
+    {field} status: hardware only
+  }
+}
+
+package "Observability" as PKG_OBS {
+  class "REQ-OBS-01\nMass observable from rotor speed" as REQ_OBS_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-OBS-02\nSwing observable from inertial data" as REQ_OBS_02 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-OBS-03\nLoco position for navigation only" as REQ_OBS_03 <<requirement>> {
+    {field} status: analysis
+  }
+  class "REQ-OBS-04\nInvalid samples dropped" as REQ_OBS_04 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-OBS-05\nAttitude from the quaternion" as REQ_OBS_05 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-OBS-06\nGround truth withheld from the twin" as REQ_OBS_06 <<requirement>> {
+    {field} status: partly verified (automated)
+  }
+}
+
+package "Data and telemetry" as PKG_DAT {
+  class "REQ-DAT-01\nLog blocks" as REQ_DAT_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-DAT-02\nCrazyflie clock" as REQ_DAT_02 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-DAT-03\nFlight storage" as REQ_DAT_03 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-DAT-04\nTime-series store and dashboard (M2)" as REQ_DAT_04 <<requirement>> {
+    {field} status: not started
+  }
+}
+
+package "Reproducibility (M5)" as PKG_REP {
+  class "REQ-REP-01\nPinned environment" as REQ_REP_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-REP-02\nOne flight script for simulator and drone" as REQ_REP_02 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-REP-03\nDocumentation checked against the code" as REQ_REP_03 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-REP-04\nContainerised deployment (M5)" as REQ_REP_04 <<requirement>> {
+    {field} status: not started
+  }
+  class "REQ-REP-05\nSourced parameters" as REQ_REP_05 <<requirement>> {
+    {field} status: verified (automated)
+  }
+}
+
+package "Coupled discipline models" as PKG_INT {
+  class "REQ-INT-01\nTwo coupled disciplines with an explicit interface" as REQ_INT_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-INT-02\nTaut-cable validity" as REQ_INT_02 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-INT-03\nModel verified against physics laws" as REQ_INT_03 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-INT-04\nCalibration and validation on the real drone (M3)" as REQ_INT_04 <<requirement>> {
+    {field} status: hardware only
+  }
+}
+
+package "Identification" as PKG_IDN {
+  class "REQ-IDN-01\nPer-vehicle thrust calibration" as REQ_IDN_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-IDN-02\nAutomatic analysis windows" as REQ_IDN_02 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-IDN-03\nHonest identification uncertainty" as REQ_IDN_03 <<requirement>> {
+    {field} status: verified (automated)
+  }
+}
+
+package "State estimation (M4)" as PKG_EST {
+  class "REQ-EST-01\nLive swing estimator (M4)" as REQ_EST_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-EST-02\nConsistency monitoring (NIS)" as REQ_EST_02 <<requirement>> {
+    {field} status: partly verified (automated)
+  }
+}
+
+package "Surrogate (M3, Assignment 2)" as PKG_SUR {
+  class "REQ-SUR-01\nSurrogate for online use (M3, Assignment 2)" as REQ_SUR_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+}
+
+package "Virtual asset (simulator and firmware replica)" as PKG_SIM {
+  class "REQ-SIM-01\nFirmware replica" as REQ_SIM_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-SIM-02\nSame data path for simulated flights" as REQ_SIM_02 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-SIM-03\nReal-time pacing" as REQ_SIM_03 <<requirement>> {
+    {field} status: verified (automated)
+  }
+}
+
+package "User entity" as PKG_USR {
+  class "REQ-USR-01\nGround station" as REQ_USR_01 <<requirement>> {
+    {field} status: verified (automated)
+  }
+  class "REQ-USR-02\nDecision display" as REQ_USR_02 <<requirement>> {
+    {field} status: partly verified (automated)
+  }
+}
+
+package "Validation on hardware" as PKG_VAL {
+  class "REQ-VAL-01\nHardware validation campaign" as REQ_VAL_01 <<requirement>> {
+    {field} status: hardware only
+  }
+  class "REQ-VAL-02\nLab measurements (P0)" as REQ_VAL_02 <<requirement>> {
+    {field} status: hardware only
+  }
+}
+
+REQ_TWN_01 ..> STK_04 : <<deriveReqt>>
+REQ_TWN_02 ..> STK_04 : <<deriveReqt>>
+REQ_TWN_03 ..> STK_04 : <<deriveReqt>>
+REQ_TWN_04 ..> STK_04 : <<deriveReqt>>
+REQ_DEC_01 ..> STK_01 : <<deriveReqt>>
+REQ_DEC_02 ..> STK_01 : <<deriveReqt>>
+REQ_DEC_03 ..> STK_01 : <<deriveReqt>>
+REQ_DEC_04 ..> STK_01 : <<deriveReqt>>
+REQ_DEC_05 ..> REQ_TWN_04 : <<deriveReqt>>
+REQ_DEC_06 ..> STK_01 : <<deriveReqt>>
+REQ_DEC_06 ..> STK_06 : <<deriveReqt>>
+REQ_DEC_07 ..> STK_01 : <<deriveReqt>>
+REQ_LAT_01 ..> STK_01 : <<deriveReqt>>
+REQ_LAT_01 ..> STK_02 : <<deriveReqt>>
+REQ_LAT_02 ..> STK_01 : <<deriveReqt>>
+REQ_FID_01 ..> STK_03 : <<deriveReqt>>
+REQ_FID_01 ..> REQ_TWN_01 : <<deriveReqt>>
+REQ_FID_02 ..> STK_03 : <<deriveReqt>>
+REQ_FID_02 ..> REQ_TWN_01 : <<deriveReqt>>
+REQ_FID_03 ..> STK_03 : <<deriveReqt>>
+REQ_FID_04 ..> STK_03 : <<deriveReqt>>
+REQ_SYN_01 ..> REQ_TWN_02 : <<deriveReqt>>
+REQ_SYN_02 ..> REQ_TWN_02 : <<deriveReqt>>
+REQ_SYN_03 ..> REQ_TWN_02 : <<deriveReqt>>
+REQ_SAF_01 ..> STK_02 : <<deriveReqt>>
+REQ_SAF_02 ..> STK_02 : <<deriveReqt>>
+REQ_SAF_03 ..> STK_02 : <<deriveReqt>>
+REQ_SAF_04 ..> STK_02 : <<deriveReqt>>
+REQ_SAF_05 ..> STK_02 : <<deriveReqt>>
+REQ_SAF_06 ..> STK_02 : <<deriveReqt>>
+REQ_SAF_07 ..> STK_02 : <<deriveReqt>>
+REQ_SAF_08 ..> STK_02 : <<deriveReqt>>
+REQ_SAF_09 ..> STK_02 : <<deriveReqt>>
+REQ_SAF_10 ..> STK_02 : <<deriveReqt>>
+REQ_OBS_01 ..> STK_04 : <<deriveReqt>>
+REQ_OBS_02 ..> STK_04 : <<deriveReqt>>
+REQ_OBS_03 ..> STK_04 : <<deriveReqt>>
+REQ_OBS_04 ..> REQ_OBS_01 : <<deriveReqt>>
+REQ_OBS_05 ..> REQ_OBS_02 : <<deriveReqt>>
+REQ_OBS_06 ..> STK_03 : <<deriveReqt>>
+REQ_DAT_01 ..> REQ_TWN_02 : <<deriveReqt>>
+REQ_DAT_02 ..> REQ_TWN_02 : <<deriveReqt>>
+REQ_DAT_03 ..> REQ_TWN_02 : <<deriveReqt>>
+REQ_DAT_04 ..> STK_06 : <<deriveReqt>>
+REQ_REP_01 ..> STK_05 : <<deriveReqt>>
+REQ_REP_02 ..> STK_05 : <<deriveReqt>>
+REQ_REP_03 ..> STK_05 : <<deriveReqt>>
+REQ_REP_04 ..> STK_05 : <<deriveReqt>>
+REQ_REP_05 ..> STK_05 : <<deriveReqt>>
+REQ_REP_05 ..> REQ_TWN_01 : <<deriveReqt>>
+REQ_INT_01 ..> STK_06 : <<deriveReqt>>
+REQ_INT_02 ..> REQ_INT_01 : <<deriveReqt>>
+REQ_INT_03 ..> REQ_INT_01 : <<deriveReqt>>
+REQ_INT_04 ..> STK_06 : <<deriveReqt>>
+REQ_IDN_01 ..> REQ_TWN_01 : <<deriveReqt>>
+REQ_IDN_02 ..> REQ_SYN_03 : <<deriveReqt>>
+REQ_IDN_03 ..> STK_03 : <<deriveReqt>>
+REQ_EST_01 ..> STK_06 : <<deriveReqt>>
+REQ_EST_01 ..> REQ_TWN_02 : <<deriveReqt>>
+REQ_EST_02 ..> STK_03 : <<deriveReqt>>
+REQ_SUR_01 ..> STK_06 : <<deriveReqt>>
+REQ_SIM_01 ..> REQ_TWN_03 : <<deriveReqt>>
+REQ_SIM_02 ..> REQ_DAT_01 : <<deriveReqt>>
+REQ_SIM_03 ..> REQ_TWN_02 : <<deriveReqt>>
+REQ_USR_01 ..> STK_01 : <<deriveReqt>>
+REQ_USR_02 ..> STK_01 : <<deriveReqt>>
+REQ_VAL_01 ..> STK_03 : <<deriveReqt>>
+REQ_VAL_01 ..> STK_06 : <<deriveReqt>>
+REQ_VAL_02 ..> REQ_INT_04 : <<deriveReqt>>
+
+@enduml

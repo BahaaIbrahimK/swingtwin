@@ -1,0 +1,55 @@
+# Crazyflie 2.1 Brushless + Loco deck + guards + bottom hook, carrying a bead on a string.
+# Nominal values before calibration. Every value cites its source; "MEASURE" marks values that
+# P0 replaces with our own measurement of the real drone (scale, ruler, hover flights).
+# Firmware constants (controller gains, mixer, battery compensation) live in
+# twin_core/firmware/constants.py with their own line references.
+
+vehicle:
+  mass: 0.047            # kg. Paper Table II: 44 g with guards; + Loco deck 3.3 g (datasheet). MEASURE
+  inertia: [3.3e-5, 3.6e-5, 5.9e-5]   # kg m^2, paper Table II (with guards)
+  arm_length: 0.050      # m, firmware ARM_LENGTH (platform_defaults_cf21bl.h L46)
+  layout:
+    order: [front_right, back_right, back_left, front_left]   # M1..M4, firmware mixer
+    yaw_sign: [-1, 1, -1, 1]   # M1, M3 CCW; M2, M4 CW (mixer signs; paper Eq. 7). UNVERIFIED in text
+  omega_ref: 2900.0      # rad/s, paper sigma (Eqs. 9-10)
+  thrust_coeffs: [-0.0433191, 0.56176458, -0.23009526]    # N, x, x^2, x^3 (paper code, Eq. 9)
+  torque_coeffs: [0.0002896, 0.00087032, -0.0003396]      # N m, x, x^2, x^3 (paper code, Eq. 10)
+  motor_time_constant: 0.05   # s, paper Table II (T)
+  max_rotor_speed: 2900.0     # rad/s, paper K (steady state at full command)
+  rotor_inertia: 0.5e-7       # kg m^2, paper Table II (J_m)
+  attach_offset: [0.0, 0.0, -0.015]   # m, hook below the centre of mass (estimate). MEASURE
+  body_drag: [0.021643637770852733, 0.021643637770852733, 0.02477138502714662]  # kg/s, crazyflow cf21B_500 drag_matrix
+  # Below ~12,000 rpm the paper's cubic (fitted on the flight range) goes negative at 2,200 rpm;
+  # use the C1 quadratic T ~ Omega^2 branch there (params.py). Needed so the armed idle speed falls
+  # in the firmware's arming RPM window 1000-3500 rpm (Kconfig MOTORS_ARMING_RPM_MIN/MAX); hover
+  # and every Step 2-4 manoeuvre stay on the unmodified cubic. Idle region UNVERIFIED: MEASURE.
+  thrust_low_speed: quadratic_tangent
+
+payload:
+  mass: 0.012            # kg, planned bead. MEASURE (scale, 0.01 g)
+  cable_length: 0.25     # m, attachment to bead centre. MEASURE (ruler)
+  pivot_damping: 1.0e-4  # N m s, string friction at the hook: unknown, identified from swing decay
+  drag_coeff: 5.0e-5     # kg/m, 0.5*rho*Cd*A for a 15 mm sphere (rho 1.2, Cd 0.47)
+  radius: 0.0075         # m, 15 mm bead (same sphere as drag_coeff); floor contact only. MEASURE
+
+# Floor contact, used by the full-flight simulator (take-off, landing, bead on the floor).
+# Penalty spring-damper per contact point + regularised Coulomb friction (params.GroundParams).
+ground:
+  leg_height: 0.025      # m, CoM above the floor resting on the legs (estimate, legs under the motors). MEASURE
+  stiffness: 2000.0      # N/m per leg: 0.06 mm static sink at 47 g, vertical mode 66 Hz (RK4 at 1 kHz is fine)
+  damping: 6.8           # N s/m per leg: damping ratio ~0.7 for the vertical mode (no visible bounce)
+  friction: 0.5          # legs on a lab floor (assumed)
+  friction_v_eps: 0.01   # m/s, friction regularisation
+  bead_stiffness: 3000.0 # N/m: 0.04 mm sink for 12 g
+  bead_damping: 12.0     # N s/m: critically damped bead (no bounce)
+  bead_friction: 0.4     # bead on the floor (assumed)
+
+sources:
+  firmware: crazyflie-firmware 2026.08, commit 54f31e243a0b28b67efef5ba20dbb6d9890a5478
+  paper: "Graefe et al., How to Model Your Crazyflie Brushless, arXiv 2603.05944v1"
+  crazyflow: learnsyslab/crazyflow @ c95f69bc, crazyflow/dynamics/first_principles/params.toml
+  discrepancies: >
+    Mass and inertia differ between firmware (39.3 g), paper (44 g with guards) and crazyflow
+    (43.4 g); yaw torque per thrust is about 2x lower in the paper than in the firmware. The paper
+    values are used because they were identified on hardware with guards; P0 measurements replace
+    the mass, and hover/step flights calibrate the rest.

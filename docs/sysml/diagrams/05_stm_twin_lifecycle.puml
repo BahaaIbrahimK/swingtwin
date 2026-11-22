@@ -1,0 +1,61 @@
+@startuml SwingTwin_05_stm_twin_lifecycle
+' SM-2  Twin lifecycle: calibrate -> identify -> decide -> fly with live monitoring -> re-identify.
+' States, code and status: docs/sysml/SwingTwin_SysML_model.md, Sec. 5.2.
+' Orange states are in development (Step 6 agents); grey ones are planned.
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BorderColor #006633
+}
+
+state "Configured" as Configured
+Configured : vehicle config loaded\n(MEASURE values from P0)
+state "Calibrating" as Calibrating
+Calibrating : no-payload hover, 1.0 m, 18 s\nkappa = m_q g / mean(sum F)
+state "Calibrated / AwaitingPayload" as Awaiting
+Awaiting : calibration.json stored\npayload attached on the ground, disarmed
+state "Identifying" as Identifying
+Identifying : pick-up hover: settle >= 6 s, window >= 4 s\nmass, then L, b and swing with sigma\n(today after the flight: Identify last flight)
+state "Identified" as Identified
+Identified : belief D_t = PayloadBelief
+state "Deciding" as Deciding #FFE8CC
+Deciding : forecast candidate routes (surrogate)\nGO/NO-GO, choose pi*, <= 1-2 s
+state "NoGo" as NoGo #FFE8CC
+NoGo : refuse, report the reason, land
+
+state Delivering #FFE8CC {
+  state "FollowingRoute" as Following #FFE8CC
+  Following : uploaded shaped trajectory or go_to
+  state "Holding" as Holding #FFE8CC
+  Holding : hold = go_to(current estimate)
+  [*] --> Following
+  Following --> Holding : [abs(theta_hat) + 2 sigma > theta_lim]\nor [NIS fails] / hold, alert
+  Holding --> Following : [swing below the limit] / resume
+}
+Delivering : do / live estimate at 100 Hz, NIS check
+
+state "Landing" as Landing
+Landing : land2(0, max(3 s, 4 s per metre))
+
+[*] --> Configured : load config
+Configured --> Calibrating : operator: calibration hover\n[on the ground, disarmed]
+Calibrating --> Awaiting : [hover window found] / store kappa
+Calibrating --> Configured : [no hover window] / report the reason
+Awaiting --> Identifying : take-off with the payload
+Identifying --> Identified : [window found, fit converged]
+Identifying --> Awaiting : [no window or fit failed] / report the reason
+Identified --> Deciding : delivery requested (goal)
+Deciding --> NoGo : [thrust margin fails or no admissible route]
+Deciding --> Delivering : [GO] / upload pi*
+NoGo --> Awaiting : payload changed on the ground
+Delivering --> Identifying : [NIS fails] / re-identify (planned)
+Delivering --> Landing : [at the goal and settled] / land
+Landing --> Awaiting : [LANDED] / next pick-up: re-identify
+
+note right of Identifying
+  Each payload is a new individual:
+  re-identified at every pick-up
+  and on an NIS alarm (REQ-SYN-03).
+end note
+
+@enduml

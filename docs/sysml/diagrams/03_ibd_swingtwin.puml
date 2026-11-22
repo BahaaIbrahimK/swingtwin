@@ -1,0 +1,117 @@
+@startuml SwingTwin_03_ibd_swingtwin
+' IBD-1  Internal structure of SwingTwinSystem: parts, ports and item flows (IF-nn).
+' Item flows and units: docs/sysml/SwingTwin_SysML_model.md, Sec. 4.2 and 4.3.
+' Preview only: PlantUML has no SysML IBD, so parts are components and ports are port symbols.
+' Teal = data up (phys -> virt), orange = the return arrow (virt -> phys), black = physical.
+' Orange-filled parts are in development (Step 6 agents), grey ones are planned.
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam ArrowFontSize 10
+
+actor "operator : Operator" as op
+
+rectangle "system : SwingTwinSystem" {
+
+  rectangle "user : UserEntity" as user {
+    component "gcs : SwingSimGroundStation" as gcs {
+      port gcs_pOperator
+      portin gcs_pTelemetry
+      portout gcs_pCmd
+    }
+    component "console : OperatorConsole" as console #FFE8CC
+  }
+
+  rectangle "core : TwinCore" as core {
+    component "storage : FlightStorage" as storage
+    component "identification : Identification" as ident
+    component "liveEstimator : LiveSwingEstimator" as live #FFE8CC
+    component "surrogate : Surrogate" as sur #FFE8CC
+    component "decision : DecisionLayer" as dec {
+      portin dec_pBelief
+      portout dec_pCmd
+    }
+    component "flightDynamics : FlightDynamicsModel" as fd {
+      port fd_pHook
+    }
+    component "pendulum : CablePendulumModel" as pend {
+      port pend_pHook
+    }
+    component "tsdb : TimeSeriesStore" as tsdb #EEEEEE
+  }
+
+  rectangle "dcdc : DataCollectionDeviceControl" as dcdc {
+    component "bridge : CflibBridge" as bridge {
+      portin bridge_pCmdIn
+      portout bridge_pLogOut
+      port bridge_pRF
+    }
+    component "radio : Crazyradio" as radio
+    component "firmware : CrazyflieFirmware" as fw {
+      portin fw_pHL
+      portin fw_pSup
+      portin fw_pParam
+      portout fw_pLog
+    }
+    component "imu : IMU_BMI088" as imu
+    component "esc : ESC_DShot [4]" as esc
+    component "locoDeck : LocoDeck" as deck
+  }
+
+  rectangle "ome : ObservableElement" as ome {
+    component "vehicle : Crazyflie21Brushless" as cf {
+      port cf_pHook
+      port cf_pBody
+    }
+    component "string : CableString" as str
+    component "bead : PayloadBead" as bead
+    component "anchors : LocoAnchors" as anchors
+  }
+}
+
+' ---- physical connections in the OME (black)
+cf_pHook -- str : cable force T s (IF-30..33 in the model)
+str -- bead : T along the string
+anchors .. deck : UWB ranging, +/-10 cm
+
+' ---- sensing (black, physical quantities)
+cf_pBody --> imu : specific force, body rates
+cf_pBody --> esc : rotor speed
+
+' ---- data up: log blocks at 100 Hz (teal)
+imu -[#008080]-> fw : acc, gyro, 1 kHz
+esc -[#008080]-> fw : rpm, about 1 kHz
+deck -[#008080]-> fw : ranges
+fw_pLog -[#008080]-> radio : IF-01..IF-08 imu, mot, att, kin, 100 Hz, t_cf_ms
+radio -[#008080]-> bridge_pRF : CRTP log packets
+bridge_pLogOut -[#008080]-> storage : IF-11 flight record
+bridge_pLogOut -[#008080]-> gcs_pTelemetry : IF-18 telemetry 50 Hz with every 100 Hz row
+gcs_pTelemetry -[#008080]-> live : log rows, 100 Hz
+storage -[#008080]-> ident : flight with windows
+ident -[#008080]-> dec_pBelief : IF-13 PayloadBelief m_p, L, b with sigma
+ident -[#008080]-> live : IF-13 parameters
+ident -[#008080]-> sur : IF-13 belief
+live -[#008080]-> dec : IF-14 theta, theta_dot with P, IF-15 NIS flag
+sur -[#008080]-> dec : IF-16 SwingForecast
+bridge_pLogOut -[#008080]-> tsdb : planned M2
+
+' ---- discipline interface inside the core (black)
+fd_pHook --> pend_pHook : IF-30 hook acceleration a_a, IF-31 velocity v_a
+pend_pHook --> fd_pHook : IF-32 cable force T s - F_damp, IF-33 tension T
+
+' ---- the return arrow (orange)
+dec_pCmd -[#EB6834,bold]-> bridge_pCmdIn : IF-21 go_to, IF-22 trajectory, IF-23 speed limit, IF-24 hold, IF-25 land
+dec -[#EB6834]-> console : IF-27 GO/NO-GO and reason
+gcs_pCmd -[#EB6834,bold]-> bridge_pCmdIn : IF-19 arm, IF-20 take-off, IF-24 hold, IF-25 land, IF-26 emergency stop
+bridge_pCmdIn -[#EB6834,bold]-> radio : CRTP commands
+radio -[#EB6834,bold]-> fw_pHL : high-level commands
+radio -[#EB6834,bold]-> fw_pSup : arming, emergency stop
+radio -[#EB6834,bold]-> fw_pParam : parameters
+fw -[#EB6834,bold]-> esc : motor commands, DShot
+
+' ---- user
+op -- gcs_pOperator : commands and displays
+op -- console : confirm GO
+gcs -[#008080]-> console : IF-09 supervisor status, IF-10 replies
+
+@enduml

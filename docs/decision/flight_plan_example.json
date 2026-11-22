@@ -1,0 +1,138 @@
+{
+  "format": "swingtwin.flight_plan/1",
+  "decision": {
+    "go": true,
+    "reasons": [
+      "GO: thrust margin: F_max / ((m_q + m_p + 2 sigma) g) = 0.80 N / ((47.0 + 6.59 + 2 x 0.17) g x g) = 1.512 >= n_min = 1.50 (max payload 7.03 g); route none in 3.25 s, P(exceed) = 0.050, E[delivery] = 3.42 s"
+    ],
+    "best_admissible": {
+      "shaper": "none",
+      "duration_s": 3.25,
+      "p_exceed": 0.05,
+      "confirm_p_exceed": 0.05,
+      "expected_delivery_s": 3.42375,
+      "p95_delivery_s": 3.43
+    },
+    "route": {
+      "start": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "goal": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "duration_s": 3.25,
+      "shaper": "none",
+      "omega_n_rad_s": null,
+      "zeta": 0.0,
+      "yaw_rad": 0.0,
+      "total_duration_s": 3.25,
+      "peak_accel_mps2": 0.7113075751061714
+    },
+    "p_exceed": 0.05,
+    "expected_delivery_s": 3.42375,
+    "p95_delivery_s": 3.43,
+    "thrust_to_weight": 1.512270051495359,
+    "thrust_ok": true,
+    "max_payload_mass_g": 7.030782066612784,
+    "design": {
+      "method": "closed_loop",
+      "omega_n_rad_s": 6.051559815951788,
+      "zeta": 0.10185909045090193,
+      "damped_period_s": 1.0437038108387546,
+      "note": "fitted to the twin's 8 s closed-loop free swing at the belief mean (fit rms 0.034 deg)"
+    },
+    "belief": {
+      "mass": 0.006589672218001037,
+      "mass_std": 0.00016775541589510523,
+      "length": 0.3038622663149965,
+      "length_std": 0.004487237663335393,
+      "damping": 0.2567375932807916,
+      "damping_std": 0.10464124318580235
+    },
+    "settings": {
+      "swing_limit_deg": 15.0,
+      "confidence": 0.95,
+      "a_max": 2.0,
+      "n_min": 1.5,
+      "f_max_n": 0.8,
+      "durations": [
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2.0,
+        2.25,
+        2.5,
+        2.75,
+        3.0,
+        3.25,
+        3.5,
+        3.75,
+        4.0
+      ],
+      "shapers": [
+        "none",
+        "zv",
+        "zvd"
+      ],
+      "n_samples": 40,
+      "seed": 2026,
+      "vehicle_mass_kg": 0.047,
+      "screened": true,
+      "confirm_samples": 100,
+      "forecaster": "SimulationForecaster"
+    },
+    "n_candidates": 42,
+    "n_forecast": 18
+  },
+  "pieces": [
+    {
+      "duration": 3.25,
+      "x": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.31371450579461513,
+        -0.23166609658679269,
+        0.059401563227382756,
+        -0.005222115448561121
+      ],
+      "y": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "z": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

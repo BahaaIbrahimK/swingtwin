@@ -1,0 +1,31 @@
+# Core twin environment (models, identification, estimation, decision, radio).
+# Exact installed versions are frozen in core.lock.txt.
+numpy>=2.2
+scipy>=1.14
+pandas>=2.2
+pyarrow>=17
+matplotlib>=3.9
+# Pillow 13.0.0's _imaging DLL is blocked by Windows Application Control (Smart App Control)
+# on the development laptop; 12.3.0 is allowed. Revisit when 13.x gains reputation.
+pillow==12.3.0
+pyyaml>=6.0
+pytest>=8.0
+# SwingSim server (HTTP + WebSocket on one port). Pure-Python fallback exists; its optional C
+# speed-up (speedups.cp312-win_amd64.pyd) was import-tested and is allowed by Application Control.
+websockets==15.0.1
+# Surrogate models (twin_core/surrogate: polynomial, GP, MLP). Its compiled extensions, including
+# sklearn.gaussian_process and sklearn.neural_network, were import-tested (a GP and an MLP fit)
+# and are allowed by Application Control.
+scikit-learn==1.9.1
+# Radio link to the real Crazyflie (experiments/flight_scripts on radio://). cflib 0.1.34 accepts
+# this numpy/scipy (an earlier plan kept it in a separate environment because older cflib pinned
+# old ones); it pins packaging~=25.0. Its libusb DLL (libusb-package) was import-tested
+# (init_drivers + a radio scan) and is allowed by Application Control. The facade the scripts use
+# on sim:// is checked against this version by tests/test_cflib_real_api.py.
+cflib==0.1.34
+# Neural-network surrogate benchmark (twin_core/surrogate/nn.py trains with torch; prediction is
+# NumPy only, so the decision layer never imports it). CPU-only wheel from the PyTorch index:
+#   .venv/Scripts/python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+# (installed version string 2.14.1+cpu, see core.lock.txt). Its DLLs were import-tested (a
+# training loop ran) and are allowed by Application Control; the first import takes ~25 s.
+torch==2.14.1
