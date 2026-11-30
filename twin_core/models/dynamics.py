@@ -391,11 +391,13 @@ def swing_angles(s: np.ndarray) -> np.ndarray:
     return np.array([np.arctan2(s[0], -s[2]), np.arctan2(s[1], -s[2])])
 
 
-def rk4_step(dyn: CoupledDynamics, x: np.ndarray, rotor_cmd: np.ndarray, dt: float):
-    """One RK4 step with the rotor command held constant, followed by drift projection."""
-    k1, aux = dyn.derivatives(x, rotor_cmd)
-    k2, _ = dyn.derivatives(x + 0.5 * dt * k1, rotor_cmd)
-    k3, _ = dyn.derivatives(x + 0.5 * dt * k2, rotor_cmd)
-    k4, _ = dyn.derivatives(x + dt * k3, rotor_cmd)
+def rk4_step(dyn: CoupledDynamics, x: np.ndarray, rotor_cmd: np.ndarray, dt: float,
+             ext: tuple | None = None):
+    """One RK4 step with the rotor command (and any external force) held constant, followed by
+    drift projection."""
+    k1, aux = dyn.derivatives(x, rotor_cmd, ext)
+    k2, _ = dyn.derivatives(x + 0.5 * dt * k1, rotor_cmd, ext)
+    k3, _ = dyn.derivatives(x + 0.5 * dt * k2, rotor_cmd, ext)
+    k4, _ = dyn.derivatives(x + dt * k3, rotor_cmd, ext)
     x_next = x + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
     return dyn.project(x_next), aux

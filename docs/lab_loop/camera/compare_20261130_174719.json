@@ -1,0 +1,21 @@
+{
+ "fps_native": 30.0,
+ "duration_s": 43.540646,
+ "tracked_from_s": 12.009446620941162,
+ "tracked_to_s": 37.20743250846863,
+ "video": "20261130_174719.mp4",
+ "flight": "route_174721",
+ "frames": 756,
+ "bead_found": 0.6018518518518519,
+ "clock_offset_s": -2.318000000000005,
+ "r_all": 0.5507025241464554,
+ "r": 0.7669587321751099,
+ "outliers_dropped": 39,
+ "n": 400,
+ "rmse_deg": 3.8673502071945176,
+ "camera_rms_deg": 6.026759773784986,
+ "gain": 0.8648084874167369,
+ "view_azimuth_deg": 0.14262465302087576,
+ "within_2sigma": 0.295,
+ "r_theta_x_only": 0.7669561453177645
+}

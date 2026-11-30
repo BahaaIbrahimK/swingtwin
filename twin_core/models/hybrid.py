@@ -62,6 +62,9 @@ class HybridDynamics:
         self._Jinv = np.linalg.inv(vehicle.inertia_matrix)
         self.retension_events = 0
         self.last_impulse = 0.0  # N s, magnitude of the latest re-tension impulse
+        # external force on the bead (N, world frame), held by the caller over a tick: the
+        # rotor-wake forcing of SimOptions.payload_turbulence_q (None: no force)
+        self.bead_force = None
 
     # ------------------------------------------------------------------ geometry
     def attach_point(self, x):
@@ -116,10 +119,16 @@ class HybridDynamics:
                 if p_pz - c.bead_radius <= c.p.floor_z:
                     cb = c.bead(self.taut_model.payload_position(x),
                                 self.taut_model.payload_velocity(x))
+                bf = self.bead_force
+                if bf is not None:
+                    cb = tuple(bf) if cb is None else tuple(float(a) + float(b)
+                                                             for a, b in zip(cb, bf))
                 if cv is not None or cb is not None:
                     ext = (cv[0] if cv else None, cv[1] if cv else None, cb)
                     leg_n = cv[2] if cv else 0.0
                     bead_n = float(cb[2]) if cb is not None else 0.0
+            elif self.bead_force is not None:
+                ext = (None, None, tuple(self.bead_force))
             xdot, aux = self.taut_model.derivatives(x, rotor_cmd, ext)
             return xdot, HybridAux(aux.tension, aux.accel, aux.specific_force_body,
                                    aux.rotor_thrust, leg_n, bead_n)
@@ -138,6 +147,8 @@ class HybridDynamics:
             bx, by, bz, ux, uy, uz = x[13:19].tolist()  # bead position, velocity
             k = -pay.drag_coeff * (ux * ux + uy * uy + uz * uz) ** 0.5
             fx, fy, fz = k * ux, k * uy, k * uz
+            if self.bead_force is not None:
+                fx, fy, fz = fx + self.bead_force[0], fy + self.bead_force[1], fz + self.bead_force[2]
             if c is not None and bz - c.bead_radius <= c.p.floor_z:
                 cb = c.bead((bx, by, bz), (ux, uy, uz))
                 if cb is not None:

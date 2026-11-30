@@ -40,8 +40,9 @@ Choices (documented in docs/live/live_twin.md):
   status ``no_identification`` and gives no angle. The 2-state filter cannot express parameter
   uncertainty: a prior L "with large uncertainty" would still give a confident, wrong angle,
   and the swing guard would act on it.
-* **Gating.** The model needs a taut cable. The filter runs while the estimated height is above
-  the identified length plus a margin (hysteresis 0.10 m on, 0.05 m off), and restarts from the
+* **Gating.** The model needs a taut cable. The filter runs while the estimated height above the
+  take-off surface (``floor_z``: 0 for the floor, 0.9 m for the lab's box) is above the
+  identified length plus a margin (hysteresis 0.10 m on, 0.05 m off), and restarts from the
   measurement (as ``kalman_filter`` does at its first sample) each time it becomes active.
 * **Uncertainty.** sigma = sqrt(P_theta), the filter's own covariance. Measured on noisy
   simulated flights, 96-99 % of the true angles lie within +/-2 sigma. The AR(1) variance
@@ -405,6 +406,8 @@ class LiveEstimate:
     latency_s: float | None = None  # host time: sample stamp -> estimate available
     height: float | None = None  # m, stateEstimate.z used by the gate
     stamp: float | None = None  # host time stamped on the sample nearest to t
+    y: tuple | None = None  # measured body specific force (x, y), m/s^2 (prediction = y - nu)
+    pos: tuple | None = None  # position estimate (x, y, z), m
 
 
 @dataclass
@@ -457,11 +460,12 @@ class LiveSwingEstimator:
                  nis_window_s: float = 2.0, nis_alpha: float = 0.05,
                  start_t: float | None = None, stop_t: float | None = None,
                  inflate_sigma: bool = False, aligner: BlockAligner | None = None,
-                 clock=time.perf_counter):
+                 clock=time.perf_counter, floor_z: float = 0.0):
         self.dt = 1.0 / rate_hz
         self.inflate_sigma = inflate_sigma
         self.gate = gate
         self.gate_on, self.gate_off = gate_on_m, gate_off_m
+        self.floor_z = float(floor_z)  # height of the surface the drone takes off from (m)
         self.start_t, self.stop_t = start_t, stop_t
         self.aligner = aligner or BlockAligner(period_ms=int(round(1000 * self.dt)))
         self.clock = clock
@@ -558,9 +562,10 @@ class LiveSwingEstimator:
         tilt = tilt_xy(*(float(v) for v in att[:4])) if att is not None else (nan, nan)
         vel = (float(kin[3]), float(kin[4])) if kin is not None else (nan, nan)
         z = float(kin[2]) if kin is not None else None
+        pos = (float(kin[0]), float(kin[1]), float(kin[2])) if kin is not None else None
 
         if self.params is None:
-            est = LiveEstimate(t, "no_identification", False, height=z)
+            est = LiveEstimate(t, "no_identification", False, height=z, y=y, pos=pos)
             return self._finish(est, g)
         if not self.active and self.pending is not None:  # identified during the last flight
             self.set_params(self.pending, immediate=True)
@@ -571,7 +576,7 @@ class LiveSwingEstimator:
         elif not want and self.active:
             self._reset_track()
         if not self.active:
-            return self._finish(LiveEstimate(t, "inactive", False, height=z), g)
+            return self._finish(LiveEstimate(t, "inactive", False, height=z, y=y, pos=pos), g)
 
         # the gap semantics of identification.swing.kalman_filter, step for step
         f = self.filters
@@ -600,7 +605,7 @@ class LiveSwingEstimator:
             theta=(f[0].a, f[1].a), rate=(f[0].w, f[1].w),
             P=((f[0].P_a, f[0].P_aw, f[0].P_w), (f[1].P_a, f[1].P_aw, f[1].P_w)),
             sigma=(math.sqrt(max(f[0].P_a, 0.0) * k), math.sqrt(max(f[1].P_a, 0.0) * k)),
-            nis=tuple(nis), nu=tuple(nus), height=z)
+            nis=tuple(nis), nu=tuple(nus), height=z, y=y, pos=pos)
         return self._finish(est, g)
 
     @staticmethod
@@ -626,7 +631,7 @@ class LiveSwingEstimator:
         if z is None or not math.isfinite(z):
             return self.active  # no height in this row: keep the current decision
         L = self.params.length
-        return z > L + (self.gate_off if self.active else self.gate_on)
+        return z - self.floor_z > L + (self.gate_off if self.active else self.gate_on)
 
     def _finish(self, est: LiveEstimate, g: GridRow) -> LiveEstimate:
         if g.stamp is not None:

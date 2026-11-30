@@ -14,3 +14,11 @@ data/sim/
 
 # secrets
 .env
+
+# local caches
+.cfcache/
+cache/
+
+# lab stills with people in them (kept local)
+docs/real_flights/frames/
+docs/lab_loop/decision_study.log

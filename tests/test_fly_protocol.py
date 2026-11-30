@@ -56,7 +56,8 @@ def test_flights_are_stored_with_protocol_timing_and_measured_values(flights):
     _, cal_meta = load_flight(cal)
     assert cal_meta["payload"] is None and cal_meta["source"] == "simulation"
     assert [c["type"] for c in cal_meta["commands"]] == \
-        ["arm", "takeoff", "protocol_start", "land", "stop"]
+        ["controller", "origin", "supervisor_check", "arm", "supervisor_check", "takeoff",
+         "protocol_start", "land", "stop"]
     logs, meta, truth = load_flight(ident, with_truth=True)
     assert meta["payload"]["mass"] == pytest.approx(0.0065)
     assert meta["payload"]["cable_length"] == pytest.approx(0.30)
@@ -68,6 +69,11 @@ def test_flights_are_stored_with_protocol_timing_and_measured_values(flights):
     sent = [c["t_cf_ms"] / 1000.0 - t0 for c in meta["commands"] if c["type"] == "go_to"]
     planned = [a for a, _ in meta["protocol"]["windows"]["nudge"]]
     assert sent == pytest.approx(planned, abs=0.011)
+    # moves are relative to the take-off spot: nudge out by +0.25 m in x, then back to the start
+    origin = next(c for c in meta["commands"] if c["type"] == "origin")
+    goes = [c for c in meta["commands"] if c["type"] == "go_to"]
+    assert goes[0]["x"] - origin["x"] == pytest.approx(0.25)
+    assert goes[1]["x"] == pytest.approx(origin["x"]) and goes[0]["y"] == pytest.approx(origin["y"])
     # slow landing (4 s from 1 m), on the legs at the end, never crashed
     land = next(c for c in meta["commands"] if c["type"] == "land")
     assert land["duration_s"] == 4.0
@@ -89,3 +95,37 @@ def test_the_twin_identifies_the_rehearsal_flight(flights):
     assert abs(s["payload_mass_g"] - 6.5) < max(3 * s["payload_mass_std_g"], 0.3)
     lo, hi = s["length_95_m"]
     assert lo <= 0.30 <= hi and hi - lo < 0.03
+
+
+def test_tilt_watch_lands_on_a_sustained_tilt_only():
+    import math
+    import pytest
+    from fly_hover_goto_land import Logbook
+    from fly_protocol import TILT_LAND_DEG, TiltLand, latest_tilt_deg, make_guarded_sleep
+
+    def quat(tilt_deg):  # rotation about x by tilt
+        h = math.radians(tilt_deg) / 2
+        return [math.sin(h), 0.0, 0.0, math.cos(h)]
+
+    class Sup:
+        def send_emergency_stop(self):
+            raise AssertionError("a tilt must land, never cut the motors")
+
+    class CF:
+        supervisor = Sup()
+
+    book = Logbook()
+    book.rows["kin"] = [[0, 0.0, 0.0, 1.5, 0, 0, 0], [10, 0.0, 0.0, 1.5, 0, 0, 0]]
+    feed = iter([5.0, TILT_LAND_DEG + 3, 5.0, TILT_LAND_DEG + 3, TILT_LAND_DEG + 4, 5.0])
+
+    def sleep(dt):  # each 50 ms step brings one new attitude row
+        book.rows["att"].append([0, *quat(next(feed))])
+
+    g = make_guarded_sleep(CF(), book, sleep, 0.0, 0.0, 1.5)
+    assert latest_tilt_deg(Logbook()) is None
+    g(0.15)  # 5, 21 (one tilted sample), 5: no landing
+    assert latest_tilt_deg(book) == pytest.approx(5.0, abs=1e-6)
+    with pytest.raises(TiltLand):
+        g(0.15)  # 21, 22: two in a row -> land
+    assert any(c["type"] == "tilt_land" for c in book.commands)
+    assert issubclass(TiltLand, KeyboardInterrupt)  # handled by the landing path

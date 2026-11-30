@@ -1,0 +1,18 @@
+{
+ "flights": 10,
+ "r_median": 0.9091936171034628,
+ "r_min": 0.7669587321751099,
+ "r_max": 0.9746453986793182,
+ "rmse_min_deg": 1.39,
+ "rmse_max_deg": 4.079170959413977,
+ "within_2sigma_min": 0.1252371916508539,
+ "within_2sigma_max": 0.5594855305466238,
+ "hover": {
+  "flight": "hover_192435",
+  "r": 0.933,
+  "rmse_deg": 1.39,
+  "camera_rms_deg": 3.857,
+  "within_2sigma": 0.526,
+  "note": "live filter replayed (hover protocol had no live twin)"
+ }
+}

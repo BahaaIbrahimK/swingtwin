@@ -1,0 +1,205 @@
+{
+ "note": "replay of recorded flights; parameters from the other flight with the same bead",
+ "flights": {
+  "identify_163742": {
+   "params_from": "identify_164616",
+   "rows_fed": 15540,
+   "grid_rows": 5179,
+   "cpu_us_per_packet": 28.313700130096656,
+   "nis": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "consistent": null
+   },
+   "summary": {
+    "rows": 5179,
+    "updates": 4257,
+    "late": 0,
+    "out_of_order": 0,
+    "missing": {
+     "imu": 0,
+     "att": 0,
+     "kin": 0
+    },
+    "reboots": 0,
+    "nis": {
+     "mean": null,
+     "lo": null,
+     "hi": null,
+     "n": 0,
+     "consistent": null
+    }
+   },
+   "floor_z": 0.9445327603816986,
+   "protocol_t0_cf_s": 114.005,
+   "vs_smoother": {
+    "n": 1508,
+    "rmse_deg": [
+     0.7960456222481641,
+     1.8197358764387561
+    ],
+    "r": [
+     0.9962160948320591,
+     0.9968111859058663
+    ],
+    "within_2sigma_of_smoother": 0.7635941644562334,
+    "live_sigma_median_deg": 0.8572840726169878
+   }
+  },
+  "identify_164616": {
+   "params_from": "identify_163742",
+   "rows_fed": 15555,
+   "grid_rows": 5185,
+   "cpu_us_per_packet": 28.779530696863052,
+   "nis": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "consistent": null
+   },
+   "summary": {
+    "rows": 5185,
+    "updates": 4264,
+    "late": 0,
+    "out_of_order": 0,
+    "missing": {
+     "imu": 0,
+     "att": 0,
+     "kin": 0
+    },
+    "reboots": 0,
+    "nis": {
+     "mean": null,
+     "lo": null,
+     "hi": null,
+     "n": 0,
+     "consistent": null
+    }
+   },
+   "floor_z": 0.8333414769172669,
+   "protocol_t0_cf_s": 91.886,
+   "vs_smoother": {
+    "n": 1154,
+    "rmse_deg": [
+     0.8335766454887292,
+     1.7804457617694516
+    ],
+    "r": [
+     0.9970320801040325,
+     0.9963915171677374
+    ],
+    "within_2sigma_of_smoother": 0.7512998266897747,
+    "live_sigma_median_deg": 0.8545824771302917
+   },
+   "vs_camera": {
+    "flight": "identify_164616",
+    "n": 4004,
+    "smoother_r": 0.9777879549429132,
+    "smoother_rmse_deg": 1.6222148329444,
+    "live_r_fixed_mapping": 0.9507044681347254,
+    "live_rmse_fixed_mapping_deg": 1.9526800334808647,
+    "live_r_refit": 0.9567164039960359,
+    "live_rmse_refit_deg": 1.8113621859336009,
+    "live_offset_refit_s": 17.307999999999772,
+    "smoother_offset_s": 17.30999999999994
+   }
+  },
+  "identify_170358": {
+   "params_from": "identify_172024",
+   "rows_fed": 15672,
+   "grid_rows": 5223,
+   "cpu_us_per_packet": 25.774298115496034,
+   "nis": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "consistent": null
+   },
+   "summary": {
+    "rows": 5223,
+    "updates": 4246,
+    "late": 0,
+    "out_of_order": 0,
+    "missing": {
+     "imu": 0,
+     "att": 0,
+     "kin": 0
+    },
+    "reboots": 0,
+    "nis": {
+     "mean": null,
+     "lo": null,
+     "hi": null,
+     "n": 0,
+     "consistent": null
+    }
+   },
+   "floor_z": 0.917753300666809,
+   "protocol_t0_cf_s": 423.93,
+   "vs_smoother": {
+    "n": 1433,
+    "rmse_deg": [
+     0.4717468457005967,
+     0.7009694358924918
+    ],
+    "r": [
+     0.9970087265723209,
+     0.9974759057172435
+    ],
+    "within_2sigma_of_smoother": 0.9274249825540823,
+    "live_sigma_median_deg": 0.533600187963711
+   }
+  },
+  "identify_172024": {
+   "params_from": "identify_170358",
+   "rows_fed": 15819,
+   "grid_rows": 5272,
+   "cpu_us_per_packet": 29.338049179607015,
+   "nis": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "consistent": null
+   },
+   "summary": {
+    "rows": 5272,
+    "updates": 4343,
+    "late": 0,
+    "out_of_order": 0,
+    "missing": {
+     "imu": 0,
+     "att": 0,
+     "kin": 0
+    },
+    "reboots": 0,
+    "nis": {
+     "mean": null,
+     "lo": null,
+     "hi": null,
+     "n": 0,
+     "consistent": null
+    }
+   },
+   "floor_z": 0.8008294236660004,
+   "protocol_t0_cf_s": 1410.403,
+   "vs_smoother": {
+    "n": 1612,
+    "rmse_deg": [
+     0.46272937451899726,
+     0.7030915979635997
+    ],
+    "r": [
+     0.9965586053422563,
+     0.9973121445085312
+    ],
+    "within_2sigma_of_smoother": 0.9168734491315137,
+    "live_sigma_median_deg": 0.5265047890661025
+   }
+  }
+ }
+}

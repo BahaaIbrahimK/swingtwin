@@ -64,9 +64,11 @@ class Logbook:
 
     def __init__(self):
         self.rows = {name: [] for name in BLOCKS}
+        self.alias = {}  # stored name -> name logged on this firmware (e.g. motor.m1_rpm -> rpm.m1)
         self.last_ts = 0  # latest Crazyflie timestamp received (24-bit, unwrapped below)
         self.wraps = 0
         self.commands = []
+        self.listeners = []  # f(block, row) per received row (row = [t_cf_ms, values...])
 
     def callback(self, block):
         names = [v for v, _ in BLOCKS[block]]
@@ -76,7 +78,10 @@ class Logbook:
                 self.wraps += 1  # the 24-bit ms counter rolled over
             ts = timestamp + self.wraps * (1 << 24)
             self.last_ts = max(self.last_ts, ts)
-            self.rows[block].append([ts] + [data[n] for n in names])
+            row = [ts] + [data[self.alias.get(n, n)] for n in names]
+            self.rows[block].append(row)
+            for f in self.listeners:  # e.g. the live twin (radio thread: keep it short)
+                f(block, row)
 
         return on_data
 

@@ -1,0 +1,52 @@
+round_trip_data.parquet: 0 done, 1100 to run
+  25/1100  0.3 min
+  50/1100  0.6 min
+  75/1100  0.9 min
+  100/1100  1.2 min
+  125/1100  1.5 min
+  150/1100  1.8 min
+  175/1100  2.1 min
+  200/1100  2.4 min
+  225/1100  2.7 min
+  250/1100  2.9 min
+  275/1100  3.2 min
+  300/1100  3.6 min
+  325/1100  4.3 min
+  350/1100  4.9 min
+  375/1100  5.4 min
+  400/1100  6.0 min
+  425/1100  6.6 min
+  450/1100  7.1 min
+  475/1100  7.6 min
+  500/1100  7.9 min
+  525/1100  8.5 min
+  550/1100  9.2 min
+  575/1100  9.7 min
+  600/1100  72.3 min
+  625/1100  72.9 min
+  650/1100  73.5 min
+  675/1100  74.0 min
+  700/1100  74.6 min
+  725/1100  75.2 min
+  750/1100  75.7 min
+  775/1100  76.3 min
+  800/1100  76.9 min
+  825/1100  77.5 min
+  850/1100  77.8 min
+  875/1100  78.5 min
+  900/1100  79.0 min
+  925/1100  79.6 min
+  950/1100  80.2 min
+  975/1100  80.7 min
+  1000/1100  81.2 min
+  1025/1100  81.5 min
+  1050/1100  81.7 min
+  1075/1100  82.0 min
+  1100/1100  82.3 min
+none: peak RMSE 0.49 deg (R2 0.996, 2sd 92%); back home RMSE 0.276 s (R2 0.939)
+zv: peak RMSE 0.32 deg (R2 0.995, 2sd 89%); back home RMSE 0.154 s (R2 0.987)
+zvd: peak RMSE 0.06 deg (R2 1.000, 2sd 95%); back home RMSE 0.067 s (R2 0.997)
+{'bead': 'real 4 g (identify_164616)', 'exact': 'zvd 1 s', 'surrogate': 'zvd 1 s', 'agree': True, 'exact_s': 109.68988299369812, 'surrogate_s': 31.0538432598114, 'exact_trip_s': 6.031562500000001, 'surrogate_trip_s': 5.978862027916028, 'fallbacks': 0}
+{'bead': 'real 9 g (identify_170358)', 'exact': 'zvd 1.25 s', 'surrogate': 'zvd 1.25 s', 'agree': True, 'exact_s': 148.54487776756287, 'surrogate_s': 31.618966341018677, 'exact_trip_s': 6.348750000000001, 'surrogate_trip_s': 6.323264284930929, 'fallbacks': 0}
+{'bead': 'rehearsal 9 g (sim)', 'exact': 'zvd 1.25 s', 'surrogate': 'zvd 1.25 s', 'agree': True, 'exact_s': 162.43019008636475, 'surrogate_s': 1340.3170297145844, 'exact_trip_s': 6.4037500000000005, 'surrogate_trip_s': 6.4037500000000005, 'fallbacks': 33}
+stored docs/lab_loop/round_trip_surrogate.pkl

@@ -1,0 +1,12 @@
+identify done in 26 s -> D:\PhD\First Semester- Aug 2026\Digital Twin\Project\swingtwin\docs\real_flights\results_real.json
+turbulence done in 45 s -> D:\PhD\First Semester- Aug 2026\Digital Twin\Project\swingtwin\docs\real_flights\results_real.json
+simcompare done in 118 s -> D:\PhD\First Semester- Aug 2026\Digital Twin\Project\swingtwin\docs\real_flights\results_real.json
+v1 identify_163742: forecast median 10.0 deg [7.0, 12.8], real [21.0, 24.9]
+v1 identify_164616: forecast median 9.7 deg [7.0, 12.5], real [21.5, 19.1]
+v1 identify_170358: forecast median 8.1 deg [5.9, 10.1], real [16.1, 14.8]
+v1 identify_172024: forecast median 12.0 deg [9.6, 14.1], real [15.4, 28.2]
+v2 identify_163742: forecast median 22.1 deg [15.4, 32.9], real [21.0, 24.9]
+v2 identify_164616: forecast median 19.7 deg [14.1, 28.9], real [21.5, 19.1]
+v2 identify_170358: forecast median 14.5 deg [10.8, 19.7], real [16.1, 14.8]
+v2 identify_172024: forecast median 20.0 deg [15.3, 26.8], real [15.4, 28.2]
+forecast done in 340 s -> D:\PhD\First Semester- Aug 2026\Digital Twin\Project\swingtwin\docs\real_flights\results_real.json

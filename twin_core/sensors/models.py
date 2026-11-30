@@ -60,7 +60,16 @@ ASSUMED_INFLIGHT_NOISE = SensorNoise.from_logged(
     acc_g=0.03, gyro_dps=1.0, rpm_fraction=0.003, position_m=0.03, position_tau_s=0.5,
     velocity_mps=0.02, vbat_v=0.01)
 
-NOISE_PRESETS = {"none": SensorNoise(), "assumed_inflight": ASSUMED_INFLIGHT_NOISE}
+# Measured on the Crazyflie 2.1 Brushless "C1" in the laboratory on 2026-11-29
+# (experiments/lab_noise_analysis.py: static recording static_172506 on the take-off box, motors off,
+# and hover hover_162215 without payload; data/raw/session_2026-11-29). Hover IMU and rotor values
+# are upper bounds (they keep any real motion above 10 Hz).
+MEASURED_C1_NOISE = SensorNoise.from_logged(
+    acc_g=0.005243, gyro_dps=1.446, rpm_fraction=0.006384, position_m=0.03211,
+    position_tau_s=0.7574, velocity_mps=0.02801, vbat_v=0.001622)
+
+NOISE_PRESETS = {"none": SensorNoise(), "assumed_inflight": ASSUMED_INFLIGHT_NOISE,
+                 "measured_c1": MEASURED_C1_NOISE}
 
 
 class ImuModel:

@@ -1,0 +1,40 @@
+{
+ "source": "data\\raw\\session_2026-11-30\\plan_demo_4g_loiter.json",
+ "swing_limit_deg": 10.0,
+ "metric": "added swing (noise-free, over the belief), simulated",
+ "options": [
+  {
+   "label": "Plain, fast",
+   "shaper": "none",
+   "leg_s": 1.75,
+   "trip_s": 8.5,
+   "peak_accel_mps2": 1.8399639825450453,
+   "added_swing_p50_deg": 11.251875575460552,
+   "added_swing_p95_deg": 11.563085082442825,
+   "p_exceed": 1.0,
+   "admissible": false
+  },
+  {
+   "label": "Plain, slow",
+   "shaper": "none",
+   "leg_s": 4.0,
+   "trip_s": 13.0,
+   "peak_accel_mps2": 0.3521806060340126,
+   "added_swing_p50_deg": 2.0929635617156315,
+   "added_swing_p95_deg": 2.135771709305853,
+   "p_exceed": 0.0,
+   "admissible": true
+  },
+  {
+   "label": "Shaped (twin's choice)",
+   "shaper": "zvd",
+   "leg_s": 1.0,
+   "trip_s": 8.543125836186308,
+   "peak_accel_mps2": 1.8124003412369207,
+   "added_swing_p50_deg": 9.520109785365191,
+   "added_swing_p95_deg": 9.698101146449646,
+   "p_exceed": 0.0,
+   "admissible": true
+  }
+ ]
+}

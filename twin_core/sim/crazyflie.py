@@ -83,6 +83,14 @@ class CrazyflieSim:
         self.tick = 0
         self.command_log = []
         self.vbat = self.opt.vbat
+        # rotor-wake forcing of the bead while flying (as FlightSimulator: force std per tick
+        # m_p L sqrt(q / dt)); its own generator, so q = 0 leaves every other draw unchanged
+        q, pay = self.opt.payload_turbulence_q, cfg.payload
+        if q < 0:
+            raise ValueError("payload_turbulence_q must be non-negative")
+        self._turb_std = (pay.mass * pay.cable_length * math.sqrt(q / self.dt)
+                          if pay is not None and q > 0 else 0.0)
+        self._turb_rng = np.random.default_rng((self.opt.seed, 7919))
 
     def _settle_sensors(self) -> None:
         _, aux = self.dyn.derivatives(self.x, self.x[OMEGA])
@@ -354,6 +362,12 @@ class CrazyflieSim:
     def _tick(self) -> None:
         self.tick += 1
         x = self.x
+        if self._turb_std:
+            if self.stab.supervisor.state == SS.FLYING:
+                fx, fy = self._turb_std * self._turb_rng.normal(size=2)
+                self.dyn.bead_force = (float(fx), float(fy), 0.0)
+            else:
+                self.dyn.bead_force = None
         _, aux = self.dyn.derivatives(x, self.omega_cmd)
         self.aux = aux
         acc_g, gyro_dps = self.imu.update(aux.specific_force_body, x[W])

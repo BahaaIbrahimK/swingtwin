@@ -1,0 +1,53 @@
+{
+ "estimator": {
+  "rows": 3747,
+  "updates": 3230,
+  "late": 0,
+  "out_of_order": 0,
+  "missing": {
+   "imu": 0,
+   "att": 0,
+   "kin": 0
+  },
+  "reboots": 0,
+  "nis": {
+   "mean": null,
+   "lo": null,
+   "hi": null,
+   "n": 0,
+   "consistent": null
+  },
+  "latency": {
+   "last_ms": 3.0985999619588256,
+   "mean_ms": 4.967548600165173,
+   "p95_ms": 7.222409930545837,
+   "max_ms": 170.66499998327345,
+   "n": 3747
+  }
+ },
+ "timeline": {
+  "t0": 81.741,
+  "out_end": 1.7715629180931538,
+  "back_start": 6.771562918093154,
+  "end": 8.543125836186308
+ },
+ "guard": {
+  "limit_deg": 35.0,
+  "enabled": true,
+  "ambient_deg": 22.94909419285782,
+  "fired": {
+   "t": 89.33199999999468,
+   "phase": "back",
+   "metric_deg": 35.069726014359475,
+   "limit_deg": 35.0
+  },
+  "why_last": "acted (rest of the trip slowed)"
+ },
+ "band": {
+  "peak_p50_deg": 28.734480868044095,
+  "peak_p95_deg": 36.66911005514501,
+  "p_exceed": 1.0,
+  "limit_deg": 10.0,
+  "n_runs": 32
+ }
+}

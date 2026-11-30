@@ -73,6 +73,8 @@ class RouteSpec:
     zeta: float = 0.0  # damping ratio of that mode
     yaw_rad: float = 0.0
 
+    kind = "one_way"
+
     def __post_init__(self):
         object.__setattr__(self, "start", tuple(float(v) for v in self.start))
         object.__setattr__(self, "goal", tuple(float(v) for v in self.goal))
@@ -148,4 +150,97 @@ class RouteSpec:
                                       tuple(coeffs[2]), yaw))
         if len(pieces) > MAX_TRAJECTORY_PIECES:
             raise ValueError(f"route needs {len(pieces)} pieces > {MAX_TRAJECTORY_PIECES}")
+        return pieces
+
+
+@dataclass(frozen=True)
+class RoundTripSpec:
+    """Out to ``via``, hold ``hold_s`` there, and back to ``start`` (the laboratory task: take
+    off from the box, visit point B, return to the box).
+
+    Both legs are the same kind of move as ``RouteSpec`` (``duration``, ``shaper``, ``omega_n``,
+    ``zeta``), so the shaper cancels the swing excited by each leg. The two legs never overlap:
+    the back leg starts ``hold_s`` after the out leg's reference has come to rest at ``via``.
+    The swing left over from the out leg may still be present when the back leg starts; the
+    forecast flies the whole trip, so that interaction is part of the prediction.
+
+    Exposes the attributes the decision layer and the simulators use (``start``, ``goal`` =
+    ``start``, ``duration``, ``shaper``, ``omega_n``, ``zeta``, ``yaw_rad``, ``total_duration``,
+    ``reference``, ``as_reference``, ``poly4d_pieces``) plus ``via``, ``hold_s``, ``legs`` and
+    ``release_window`` (the hold at ``via``, where the bead would be released)."""
+
+    start: tuple[float, float, float]
+    via: tuple[float, float, float]
+    duration: float  # s, duration of each leg's underlying go_to move
+    shaper: str = "none"
+    omega_n: float | None = None
+    zeta: float = 0.0
+    yaw_rad: float = 0.0
+    hold_s: float = 2.0
+
+    kind = "round_trip"
+
+    def __post_init__(self):
+        object.__setattr__(self, "start", tuple(float(v) for v in self.start))
+        object.__setattr__(self, "via", tuple(float(v) for v in self.via))
+        if self.hold_s < 0:
+            raise ValueError("hold_s must be >= 0")
+        self.legs  # validates duration and shaper through RouteSpec
+
+    @property
+    def legs(self) -> tuple[RouteSpec, RouteSpec]:
+        args = (self.duration, self.shaper, self.omega_n, self.zeta, self.yaw_rad)
+        return (RouteSpec(self.start, self.via, *args), RouteSpec(self.via, self.start, *args))
+
+    @property
+    def goal(self) -> tuple[float, float, float]:
+        return self.start
+
+    @property
+    def impulses(self):
+        return self.legs[0].impulses
+
+    @property
+    def back_start(self) -> float:
+        """Time (s after the trip starts) at which the back leg starts."""
+        return self.legs[0].total_duration + self.hold_s
+
+    @property
+    def total_duration(self) -> float:
+        out, back = self.legs
+        return out.total_duration + self.hold_s + back.total_duration
+
+    @property
+    def release_window(self) -> tuple[float, float]:
+        """The hold at ``via`` (s after the trip starts)."""
+        t = self.legs[0].total_duration
+        return (t, t + self.hold_s)
+
+    @property
+    def distance(self) -> float:
+        """One-way distance to ``via``."""
+        return float(np.linalg.norm(np.subtract(self.via, self.start)))
+
+    def reference(self, t: float):
+        out, back = self.legs
+        if t < self.back_start:
+            return out.reference(t)  # out.reference holds at via after the out leg
+        return back.reference(t - self.back_start)
+
+    def as_reference(self, t0: float = 0.0):
+        return lambda t: self.reference(t - t0)
+
+    def peak_acceleration(self, samples: int = 4001) -> float:
+        return max(leg.peak_acceleration(samples) for leg in self.legs)
+
+    def poly4d_pieces(self) -> list[Poly4dPiece]:
+        """Out leg, a constant piece holding at ``via`` (if ``hold_s`` > 0), back leg."""
+        out, back = self.legs
+        pieces = list(out.poly4d_pieces())
+        if self.hold_s > 1e-9:
+            hold = tuple((v,) + (0.0,) * POLY_DEGREE for v in self.via)
+            pieces.append(Poly4dPiece(self.hold_s, *hold, (self.yaw_rad,) + (0.0,) * POLY_DEGREE))
+        pieces += back.poly4d_pieces()
+        if len(pieces) > MAX_TRAJECTORY_PIECES:
+            raise ValueError(f"round trip needs {len(pieces)} pieces > {MAX_TRAJECTORY_PIECES}")
         return pieces

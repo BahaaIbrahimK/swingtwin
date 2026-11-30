@@ -40,7 +40,7 @@ from twin_core.models.params import GRAVITY
 
 from .api import Forecaster, PayloadBelief, SwingForecast
 from .kinematics import peak_acceleration
-from .routes import SHAPERS, RouteSpec
+from .routes import SHAPERS, RoundTripSpec, RouteSpec
 from .shaping import ShaperDesign, free_support_design
 
 F_MAX_N = 4 * FirmwareConstants().power.thrust_max  # 0.80 N: 4 motors x 0.2 N cap
@@ -108,6 +108,8 @@ class Candidate:
     nominal_delivery_s: float = math.nan
     confirm_p_exceed: float = math.nan  # independent confirmation forecast, if requested
     confirm_swing_p95_deg: float = math.nan
+    release_swing_p50_deg: float = math.nan  # round trip: swing during the hold at B
+    release_swing_p95_deg: float = math.nan
     used_fallback: bool = False  # forecast by the fallback (out of the fast model's domain)
     admissible: bool = False
     reason: str = ""
@@ -126,6 +128,8 @@ class Candidate:
                 "nominal_delivery_s": self.nominal_delivery_s,
                 "confirm_p_exceed": self.confirm_p_exceed,
                 "confirm_swing_p95_deg": self.confirm_swing_p95_deg,
+                "release_swing_p50_deg": self.release_swing_p50_deg,
+                "release_swing_p95_deg": self.release_swing_p95_deg,
                 "used_fallback": self.used_fallback,
                 "admissible": self.admissible, "reason": self.reason}
 
@@ -168,12 +172,17 @@ class Decision:
                 "shaper": b.route.shaper, "duration_s": b.route.duration,
                 "p_exceed": _num(b.p_exceed), "confirm_p_exceed": _num(b.confirm_p_exceed),
                 "expected_delivery_s": _num(b.expected_delivery_s),
-                "p95_delivery_s": _num(b.p95_delivery_s)},
+                "p95_delivery_s": _num(b.p95_delivery_s),
+                "release_swing_p50_deg": _num(b.release_swing_p50_deg),
+                "release_swing_p95_deg": _num(b.release_swing_p95_deg)},
             "route": None if r is None else {
                 "start": list(r.start), "goal": list(r.goal), "duration_s": r.duration,
                 "shaper": r.shaper, "omega_n_rad_s": r.omega_n, "zeta": r.zeta,
                 "yaw_rad": r.yaw_rad, "total_duration_s": r.total_duration,
-                "peak_accel_mps2": peak_acceleration(r)},
+                "peak_accel_mps2": peak_acceleration(r), "kind": r.kind,
+                **({"via": list(r.via), "hold_s": r.hold_s,
+                    "release_window_s": list(r.release_window)} if r.kind == "round_trip"
+                   else {})},
             "p_exceed": _num(self.p_exceed), "expected_delivery_s": _num(self.expected_delivery_s),
             "p95_delivery_s": _num(self.p95_delivery_s),
             "thrust_to_weight": self.thrust.thrust_to_weight, "thrust_ok": self.thrust.ok,
@@ -212,6 +221,10 @@ def _score(c: Candidate, f: SwingForecast, limit: float, confidence: float) -> N
     d = np.asarray(f.delivery_time_s, dtype=float)
     c.expected_delivery_s = float(np.mean(d)) if np.all(np.isfinite(d)) else math.inf
     c.p95_delivery_s = f.delivery_quantile(0.95)
+    rel = getattr(f, "release_swing_deg", None)
+    if rel is not None and len(rel):
+        c.release_swing_p50_deg = float(np.quantile(rel, 0.5))
+        c.release_swing_p95_deg = float(np.quantile(rel, 0.95))
     if c.p_exceed > (1.0 - confidence) + 1e-12:
         c.reason = (f"P(peak swing > {limit:g} deg) = {c.p_exceed:.3f} > "
                     f"{1.0 - confidence:.3f}")
@@ -236,7 +249,7 @@ def decide(belief: PayloadBelief, start, goal, forecaster: Forecaster, *,
            evaluate_when_no_go: bool = True, screen: Forecaster | None = None,
            screen_margin_s: float = 0.05, confirm_samples: int | None = None,
            confirm_forecaster: Forecaster | None = None, fallback: Forecaster | None = None,
-           yaw_rad: float = 0.0) -> Decision:
+           yaw_rad: float = 0.0, hold_s: float | None = None) -> Decision:
     """Decide GO / NO-GO and the fastest admissible route from ``start`` to ``goal``.
 
     ``design`` is the swing mode the shapers are built for; by default the free-support formula
@@ -246,7 +259,12 @@ def decide(belief: PayloadBelief, start, goal, forecaster: Forecaster, *,
     Fast forecasters (a surrogate): pass the exact simulator as ``confirm_forecaster`` (the
     candidate about to be chosen is re-checked by it with ``confirm_samples`` independent
     samples) and as ``fallback`` (candidates whose forecast flags out-of-domain samples are
-    forecast by it instead)."""
+    forecast by it instead).
+
+    Round trip (``hold_s`` given): every candidate flies ``start`` -> ``goal`` (point B), holds
+    ``hold_s`` there and flies back to ``start`` with the same shaper and leg duration
+    (``RoundTripSpec``); the peak swing covers the whole trip and the delivery time is the time
+    until the payload has settled back at ``start``."""
     if not 0.5 <= confidence < 1.0:
         raise ValueError("confidence must be in [0.5, 1)")
     shapers = tuple(shapers)
@@ -263,14 +281,18 @@ def decide(belief: PayloadBelief, start, goal, forecaster: Forecaster, *,
                 "forecaster": type(forecaster).__name__,
                 "confirm_forecaster": type(confirm_forecaster or forecaster).__name__
                 if confirm_samples else None,
-                "fallback": type(fallback).__name__ if fallback is not None else None}
+                "fallback": type(fallback).__name__ if fallback is not None else None,
+                "task": "one_way" if hold_s is None else "round_trip", "hold_s": hold_s}
 
     candidates = []
     for shaper in shapers:
         for d in durations:
             w = design.omega_n if shaper != "none" else None
             z = design.zeta if shaper != "none" else 0.0
-            route = RouteSpec(tuple(start), tuple(goal), float(d), shaper, w, z, yaw_rad)
+            route = (RouteSpec(tuple(start), tuple(goal), float(d), shaper, w, z, yaw_rad)
+                     if hold_s is None else
+                     RoundTripSpec(tuple(start), tuple(goal), float(d), shaper, w, z, yaw_rad,
+                                   float(hold_s)))
             acc = peak_acceleration(route)
             c = Candidate(route, acc, acc <= a_max + 1e-9)
             if not c.accel_ok:

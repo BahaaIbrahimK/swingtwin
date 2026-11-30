@@ -61,6 +61,8 @@ class SimulationForecast(SwingForecast):
     samples: np.ndarray | None = None  # n x 3 (mass kg, length m, damping 1/s)
     seeds: np.ndarray | None = None
     stopped_early: bool = False  # early rejection: only a prefix of the noisy runs was flown
+    release_swing_deg: np.ndarray | None = None  # round trip: peak swing during the hold at B
+                                                 # (same runs as peak_swing_deg)
 
 
 def _is_noise_free(noise: SensorNoise | None) -> bool:
@@ -69,14 +71,18 @@ def _is_noise_free(noise: SensorNoise | None) -> bool:
 
 def _run(args):
     """One closed-loop run, scored in the worker (only numbers cross the process boundary)."""
-    config, route, m, L, b, noise, seed, lead, settle, window, thrust_scale = args
+    config, route, m, L, b, noise, seed, lead, settle, window, thrust_scale, turb_q = args
     out, res = simulate_outcome(config, route, m, L, b, noise=noise, seed=seed, lead_s=lead,
-                                settle_s=settle, thrust_scale=thrust_scale, return_result=True)
+                                settle_s=settle, thrust_scale=thrust_scale, return_result=True,
+                                payload_turbulence_q=turb_q)
     t_stop = lead + route.total_duration
     peak = peak_swing_deg(res.truth, t0=lead, t1=t_stop + window)
     residual = (peak_swing_deg(res.truth, t0=t_stop + RESIDUAL_DELAY_S, t1=t_stop + window)
                 if window > RESIDUAL_DELAY_S + 0.01 else math.nan)
-    return peak, residual, out.delivery_time_s, out.min_tension_n, out.capped_ticks
+    w = getattr(route, "release_window", None)  # round trip: the hold at B
+    release = (peak_swing_deg(res.truth, t0=lead + w[0], t1=lead + w[1]) if w is not None
+               else math.nan)
+    return peak, residual, out.delivery_time_s, out.min_tension_n, out.capped_ticks, release
 
 
 class SimulationForecaster:
@@ -84,7 +90,11 @@ class SimulationForecaster:
                  workers: int | None = 4, lead_s: float | None = None,
                  swing_window_s: float = SWING_WINDOW_S, settle_s: float = SETTLE_S,
                  delivery_samples: int | None = None, thrust_scale: float = 1.0,
-                 early_stop: tuple[float, float] | None = None, batch: int = 12):
+                 early_stop: tuple[float, float] | None = None, batch: int = 12,
+                 payload_turbulence_q: float = 0.0):
+        # payload_turbulence_q: rotor-wake forcing of the bead (SimOptions), applied in the noisy
+        # runs only, like the sensor noise; the noise-free delivery runs stay deterministic
+        self.payload_turbulence_q = float(payload_turbulence_q)
         self.early_stop = early_stop
         self.batch = int(batch)
         self.config = config
@@ -171,11 +181,12 @@ class SimulationForecaster:
         n_del = n_samples if self.delivery_samples is None else min(self.delivery_samples,
                                                                     n_samples)
         cfg, ts, win = self.config, self.thrust_scale, self.swing_window_s
-        clean = [(cfg, route, *map(float, samples[i]), None, 0, LEAD_S, self.settle_s, win, ts)
-                 for i in range(n_samples if self.noise is None else n_del)]
+        tq = self.payload_turbulence_q
+        clean = [(cfg, route, *map(float, samples[i]), None, 0, LEAD_S, self.settle_s, win, ts,
+                  0.0) for i in range(n_samples if self.noise is None else n_del)]
         noisy = [] if self.noise is None else [
             (cfg, route, *map(float, samples[i]), self.noise, int(seeds[i]), self.lead_s, win,
-             win, ts) for i in range(n_samples)]
+             win, ts, tq) for i in range(n_samples)]
         return {"route": route, "samples": samples, "seeds": seeds, "n_del": n_del,
                 "n_clean": len(clean), "jobs": clean + noisy}
 
@@ -191,4 +202,6 @@ class SimulationForecaster:
             residual_swing_deg=np.array([r[1] for r in clean_r[:n_del]]),
             min_tension_n=float(min(r[3] for r in results)),
             saturated_fraction=float(np.mean([r[4] > 0 for r in results])),
-            samples=plan["samples"], seeds=plan["seeds"])
+            samples=plan["samples"], seeds=plan["seeds"],
+            release_swing_deg=(np.array([r[5] for r in swing_r])
+                               if getattr(plan["route"], "release_window", None) else None))

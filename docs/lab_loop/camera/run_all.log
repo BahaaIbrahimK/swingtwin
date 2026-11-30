@@ -1,0 +1,570 @@
+[vost#0:0/rawvideo @ 00000240c576de00] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000240c577e680] Error muxing a packet
+[out#0/rawvideo @ 00000240c577e680] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000240c577e680] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000240c577e680] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000240c577e680] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001f2288f4700] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001f22884e040] Error muxing a packet
+[out#0/rawvideo @ 000001f22884e040] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001f22884e040] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001f22884e040] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001f22884e040] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000002b7e51d0ec0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000002b7e514f9c0] Error muxing a packet
+[out#0/rawvideo @ 000002b7e514f9c0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000002b7e514f9c0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000002b7e514f9c0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000002b7e514f9c0] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000019607881a40] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000196077e0d40] Error muxing a packet
+[out#0/rawvideo @ 00000196077e0d40] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000196077e0d40] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000196077e0d40] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000196077e0d40] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000024945420080] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000002494539f940] Error muxing a packet
+[out#0/rawvideo @ 000002494539f940] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000002494539f940] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000002494539f940] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000002494539f940] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000029a48510480] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000029a4844e280] Error muxing a packet
+[out#0/rawvideo @ 0000029a4844e280] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000029a4844e280] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000029a4844e280] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000029a4844e280] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001bc1c634700] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001bc1c58ea80] Error muxing a packet
+[out#0/rawvideo @ 000001bc1c58ea80] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001bc1c58ea80] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001bc1c58ea80] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001bc1c58ea80] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001cbcb86b580] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001cbcb7d3b00] Error muxing a packet
+[out#0/rawvideo @ 000001cbcb7d3b00] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001cbcb7d3b00] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001cbcb7d3b00] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001cbcb7d3b00] Error closing file: Invalid argument
+{'fps_native': 120.0, 'duration_s': 47.21, 'tracked_from_s': 9.165, 'tracked_to_s': 34.846, 'video': '20261130_173143.mp4', 'flight': 'route_173142', 'frames': 771, 'bead_found': 0.809, 'clock_offset_s': -1.636, 'r_all': 0.972, 'r': 0.975, 'outliers_dropped': 2, 'n': 622, 'rmse_deg': 1.418, 'camera_rms_deg': 6.339, 'gain': 0.938, 'view_azimuth_deg': -0.901, 'within_2sigma': 0.559, 'r_theta_x_only': 0.975}
+[vost#0:0/rawvideo @ 0000023b8831dec0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000023b88252f40] Error muxing a packet
+[out#0/rawvideo @ 0000023b88252f40] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000023b88252f40] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000023b88252f40] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000023b88252f40] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000235c7b83240] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000235c7aff000] Error muxing a packet
+[out#0/rawvideo @ 00000235c7aff000] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000235c7aff000] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000235c7aff000] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000235c7aff000] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000002aa3213e1c0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000002aa3207f340] Error muxing a packet
+[out#0/rawvideo @ 000002aa3207f340] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000002aa3207f340] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000002aa3207f340] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000002aa3207f340] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000020e92644640] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000020e925c0100] Error muxing a packet
+[out#0/rawvideo @ 0000020e925c0100] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000020e925c0100] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000020e925c0100] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000020e925c0100] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000298348e7480] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000029834850000] Error muxing a packet
+[out#0/rawvideo @ 0000029834850000] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000029834850000] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000029834850000] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000029834850000] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000002a97d1d7dc0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000002a97d13e880] Error muxing a packet
+[out#0/rawvideo @ 000002a97d13e880] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000002a97d13e880] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000002a97d13e880] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000002a97d13e880] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000025451b10bc0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000025451a515c0] Error muxing a packet
+[out#0/rawvideo @ 0000025451a515c0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000025451a515c0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000025451a515c0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000025451a515c0] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000002774481e500] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000027744792840] Error muxing a packet
+[out#0/rawvideo @ 0000027744792840] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000027744792840] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000027744792840] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000027744792840] Error closing file: Invalid argument
+{'fps_native': 30.0, 'duration_s': 43.242, 'tracked_from_s': 10.642, 'tracked_to_s': 35.848, 'video': '20261130_173935.mp4', 'flight': 'route_173936', 'frames': 757, 'bead_found': 0.849, 'clock_offset_s': -2.446, 'r_all': 0.942, 'r': 0.959, 'outliers_dropped': 14, 'n': 629, 'rmse_deg': 1.935, 'camera_rms_deg': 6.869, 'gain': 0.963, 'view_azimuth_deg': -5.293, 'within_2sigma': 0.491, 'r_theta_x_only': 0.954}
+[vost#0:0/rawvideo @ 0000020c1a403e40] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000020c1a3833c0] Error muxing a packet
+[out#0/rawvideo @ 0000020c1a3833c0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000020c1a3833c0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000020c1a3833c0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000020c1a3833c0] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001a1b8c7ecc0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001a1b8bb3640] Error muxing a packet
+[out#0/rawvideo @ 000001a1b8bb3640] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001a1b8bb3640] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001a1b8bb3640] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001a1b8bb3640] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000023f8a8dba80] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000023f8a840ec0] Error muxing a packet
+[out#0/rawvideo @ 0000023f8a840ec0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000023f8a840ec0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000023f8a840ec0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000023f8a840ec0] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000218b4a8f540] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000218b4a11a80] Error muxing a packet
+[out#0/rawvideo @ 00000218b4a11a80] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000218b4a11a80] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000218b4a11a80] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000218b4a11a80] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000026c25bc5980] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000026c25b200c0] Error muxing a packet
+[out#0/rawvideo @ 0000026c25b200c0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000026c25b200c0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000026c25b200c0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000026c25b200c0] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000148ef0fccc0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000148ef060f80] Error muxing a packet
+[out#0/rawvideo @ 00000148ef060f80] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000148ef060f80] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000148ef060f80] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000148ef060f80] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000025476994700] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000025476910ec0] Error muxing a packet
+[out#0/rawvideo @ 0000025476910ec0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000025476910ec0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000025476910ec0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000025476910ec0] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001c0efa9cc80] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001c0ef9eeec0] Error muxing a packet
+[out#0/rawvideo @ 000001c0ef9eeec0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001c0ef9eeec0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001c0ef9eeec0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001c0ef9eeec0] Error closing file: Invalid argument
+{'fps_native': 30.0, 'duration_s': 47.082, 'tracked_from_s': 11.47, 'tracked_to_s': 41.204, 'video': '20261130_174224.mp4', 'flight': 'route_174226', 'frames': 893, 'bead_found': 0.731, 'clock_offset_s': -2.156, 'r_all': 0.732, 'r': 0.782, 'outliers_dropped': 8, 'n': 632, 'rmse_deg': 3.23, 'camera_rms_deg': 5.178, 'gain': 0.836, 'view_azimuth_deg': -13.328, 'within_2sigma': 0.32, 'r_theta_x_only': 0.706}
+[vost#0:0/rawvideo @ 0000015526503940] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000015526480580] Error muxing a packet
+[out#0/rawvideo @ 0000015526480580] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000015526480580] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000015526480580] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000015526480580] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001d1c8e26580] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001d1c8d84dc0] Error muxing a packet
+[out#0/rawvideo @ 000001d1c8d84dc0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001d1c8d84dc0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001d1c8d84dc0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001d1c8d84dc0] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000002d7afabe780] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000002d7af9ef880] Error muxing a packet
+[out#0/rawvideo @ 000002d7af9ef880] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000002d7af9ef880] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000002d7af9ef880] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000002d7af9ef880] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001a889f02080] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001a889e7dc40] Error muxing a packet
+[out#0/rawvideo @ 000001a889e7dc40] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001a889e7dc40] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001a889e7dc40] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001a889e7dc40] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001fbc5c77180] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001fbc5baf540] Error muxing a packet
+[out#0/rawvideo @ 000001fbc5baf540] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001fbc5baf540] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001fbc5baf540] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001fbc5baf540] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000021dc6cc4f40] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000021dc6c21740] Error muxing a packet
+[out#0/rawvideo @ 0000021dc6c21740] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000021dc6c21740] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000021dc6c21740] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000021dc6c21740] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001bbde1c25c0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001bbde141600] Error muxing a packet
+[out#0/rawvideo @ 000001bbde141600] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001bbde141600] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001bbde141600] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001bbde141600] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001aeb85444c0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001aeb84a1f00] Error muxing a packet
+[out#0/rawvideo @ 000001aeb84a1f00] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001aeb84a1f00] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001aeb84a1f00] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001aeb84a1f00] Error closing file: Invalid argument
+{'fps_native': 30.0, 'duration_s': 45.226, 'tracked_from_s': 12.095, 'tracked_to_s': 37.783, 'video': '20261130_174556.mp4', 'flight': 'route_174558', 'frames': 771, 'bead_found': 0.77, 'clock_offset_s': -1.814, 'r_all': 0.846, 'r': 0.903, 'outliers_dropped': 5, 'n': 585, 'rmse_deg': 2.274, 'camera_rms_deg': 5.29, 'gain': 0.846, 'view_azimuth_deg': -5.106, 'within_2sigma': 0.347, 'r_theta_x_only': 0.893}
+[vost#0:0/rawvideo @ 0000021301a22640] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000021301980f00] Error muxing a packet
+[out#0/rawvideo @ 0000021301980f00] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000021301980f00] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000021301980f00] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000021301980f00] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000270b502d400] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000270b4fa3940] Error muxing a packet
+[out#0/rawvideo @ 00000270b4fa3940] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000270b4fa3940] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000270b4fa3940] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000270b4fa3940] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000026d3a8293c0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000026d3a79f9c0] Error muxing a packet
+[out#0/rawvideo @ 0000026d3a79f9c0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000026d3a79f9c0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000026d3a79f9c0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000026d3a79f9c0] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000233ef869d00] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000233ef7d4d00] Error muxing a packet
+[out#0/rawvideo @ 00000233ef7d4d00] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000233ef7d4d00] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000233ef7d4d00] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000233ef7d4d00] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000157afbee440] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000157afb54400] Error muxing a packet
+[out#0/rawvideo @ 00000157afb54400] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000157afb54400] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000157afb54400] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000157afb54400] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000270dffb8b00] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000270dff21240] Error muxing a packet
+[out#0/rawvideo @ 00000270dff21240] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000270dff21240] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000270dff21240] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000270dff21240] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000234f95628c0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000234f9544d40] Error muxing a packet
+[out#0/rawvideo @ 00000234f9544d40] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000234f9544d40] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000234f9544d40] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000234f9544d40] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000021a6196a780] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000021a618d0840] Error muxing a packet
+[out#0/rawvideo @ 0000021a618d0840] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000021a618d0840] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000021a618d0840] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000021a618d0840] Error closing file: Invalid argument
+{'fps_native': 30.0, 'duration_s': 43.541, 'tracked_from_s': 12.009, 'tracked_to_s': 37.207, 'video': '20261130_174719.mp4', 'flight': 'route_174721', 'frames': 756, 'bead_found': 0.602, 'clock_offset_s': -2.318, 'r_all': 0.551, 'r': 0.767, 'outliers_dropped': 39, 'n': 400, 'rmse_deg': 3.867, 'camera_rms_deg': 6.027, 'gain': 0.865, 'view_azimuth_deg': 0.143, 'within_2sigma': 0.295, 'r_theta_x_only': 0.767}
+[vost#0:0/rawvideo @ 000001c1b75d1680] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001c1b75500c0] Error muxing a packet
+[out#0/rawvideo @ 000001c1b75500c0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001c1b75500c0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001c1b75500c0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001c1b75500c0] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000025792a75100] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000257929f36c0] Error muxing a packet
+[out#0/rawvideo @ 00000257929f36c0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000257929f36c0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000257929f36c0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000257929f36c0] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001bce66fe400] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001bce66807c0] Error muxing a packet
+[out#0/rawvideo @ 000001bce66807c0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001bce66807c0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001bce66807c0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001bce66807c0] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000015305444900] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000153053c1200] Error muxing a packet
+[out#0/rawvideo @ 00000153053c1200] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000153053c1200] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000153053c1200] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000153053c1200] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000279ca3836c0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000279ca300b00] Error muxing a packet
+[out#0/rawvideo @ 00000279ca300b00] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000279ca300b00] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000279ca300b00] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000279ca300b00] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000173271c3700] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001732713fe40] Error muxing a packet
+[out#0/rawvideo @ 000001732713fe40] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001732713fe40] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001732713fe40] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001732713fe40] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000220e7cac280] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000220e7c11000] Error muxing a packet
+[out#0/rawvideo @ 00000220e7c11000] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000220e7c11000] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000220e7c11000] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000220e7c11000] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000021325423540] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000213253a05c0] Error muxing a packet
+[out#0/rawvideo @ 00000213253a05c0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000213253a05c0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000213253a05c0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000213253a05c0] Error closing file: Invalid argument
+{'fps_native': 30.0, 'duration_s': 42.517, 'tracked_from_s': 10.019, 'tracked_to_s': 39.773, 'video': '20261130_175348.mp4', 'flight': 'route_175348', 'frames': 893, 'bead_found': 0.867, 'clock_offset_s': -1.644, 'r_all': 0.727, 'r': 0.925, 'outliers_dropped': 7, 'n': 765, 'rmse_deg': 2.03, 'camera_rms_deg': 5.329, 'gain': 0.807, 'view_azimuth_deg': -9.862, 'within_2sigma': 0.305, 'r_theta_x_only': 0.895}
+[vost#0:0/rawvideo @ 00000146934eb480] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001469345e500] Error muxing a packet
+[out#0/rawvideo @ 000001469345e500] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001469345e500] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001469345e500] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001469345e500] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001b2bc2ce380] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001b2bc20f400] Error muxing a packet
+[out#0/rawvideo @ 000001b2bc20f400] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001b2bc20f400] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001b2bc20f400] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001b2bc20f400] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000261a4751240] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000261a46b0ec0] Error muxing a packet
+[out#0/rawvideo @ 00000261a46b0ec0] Task finished with error code: -32 (Broken pipe)
+[out#0/rawvideo @ 00000261a46b0ec0] Terminating thread with return code -32 (Broken pipe)
+[out#0/rawvideo @ 00000261a46b0ec0] Error writing trailer: Broken pipe
+[out#0/rawvideo @ 00000261a46b0ec0] Error closing file: Broken pipe
+[vost#0:0/rawvideo @ 0000019ea249c400] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000019ea241ff40] Error muxing a packet
+[out#0/rawvideo @ 0000019ea241ff40] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000019ea241ff40] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000019ea241ff40] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000019ea241ff40] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000297c7b63680] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000297c7ac2300] Error muxing a packet
+[out#0/rawvideo @ 00000297c7ac2300] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000297c7ac2300] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000297c7ac2300] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000297c7ac2300] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001fc241be900] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001fc240f2200] Error muxing a packet
+[out#0/rawvideo @ 000001fc240f2200] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001fc240f2200] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001fc240f2200] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001fc240f2200] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001aba8c02780] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001aba8b80f80] Error muxing a packet
+[out#0/rawvideo @ 000001aba8b80f80] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001aba8b80f80] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001aba8b80f80] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001aba8b80f80] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001c99202ea40] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001c991f5d9c0] Error muxing a packet
+[out#0/rawvideo @ 000001c991f5d9c0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001c991f5d9c0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001c991f5d9c0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001c991f5d9c0] Error closing file: Invalid argument
+{'fps_native': 30.0, 'duration_s': 41.983, 'tracked_from_s': 9.572, 'tracked_to_s': 35.248, 'video': '20261130_175522.mp4', 'flight': 'route_175522', 'frames': 771, 'bead_found': 0.687, 'clock_offset_s': -1.71, 'r_all': 0.889, 'r': 0.893, 'outliers_dropped': 1, 'n': 527, 'rmse_deg': 4.079, 'camera_rms_deg': 9.058, 'gain': 0.953, 'view_azimuth_deg': -5.93, 'within_2sigma': 0.125, 'r_theta_x_only': 0.889}
+[vost#0:0/rawvideo @ 00000271ee706480] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000271ee682b00] Error muxing a packet
+[out#0/rawvideo @ 00000271ee682b00] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000271ee682b00] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000271ee682b00] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000271ee682b00] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000020f45aa2140] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000020f45461780] Error muxing a packet
+[out#0/rawvideo @ 0000020f45461780] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000020f45461780] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000020f45461780] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000020f45461780] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000225493ab400] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000002254931d580] Error muxing a packet
+[out#0/rawvideo @ 000002254931d580] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000002254931d580] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000002254931d580] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000002254931d580] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000022801fafb80] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000022801f2f4c0] Error muxing a packet
+[out#0/rawvideo @ 0000022801f2f4c0] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000022801f2f4c0] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000022801f2f4c0] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000022801f2f4c0] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000023c14095000] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000023c14012e00] Error muxing a packet
+[out#0/rawvideo @ 0000023c14012e00] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000023c14012e00] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000023c14012e00] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000023c14012e00] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000210d96f4a80] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000210d96f2c40] Error muxing a packet
+[out#0/rawvideo @ 00000210d96f2c40] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000210d96f2c40] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000210d96f2c40] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000210d96f2c40] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001428e2f3400] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001428e26f200] Error muxing a packet
+[out#0/rawvideo @ 000001428e26f200] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001428e26f200] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001428e26f200] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001428e26f200] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001966e889900] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001966c91fc00] Error muxing a packet
+[out#0/rawvideo @ 000001966c91fc00] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001966c91fc00] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001966c91fc00] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001966c91fc00] Error closing file: Invalid argument
+{'fps_native': 59.94, 'duration_s': 72.724, 'tracked_from_s': 24.694, 'tracked_to_s': 66.487, 'video': '20261130_192419.mp4', 'flight': 'hover_192435', 'frames': 1254, 'bead_found': 0.814}
+[vost#0:0/rawvideo @ 000001cfaf39e3c0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001cfad8c2000] Error muxing a packet
+[out#0/rawvideo @ 000001cfad8c2000] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001cfad8c2000] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001cfad8c2000] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001cfad8c2000] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000213ce64ffc0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000213ce5d1a40] Error muxing a packet
+[out#0/rawvideo @ 00000213ce5d1a40] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000213ce5d1a40] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000213ce5d1a40] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000213ce5d1a40] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000021888030440] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000002188611e300] Error muxing a packet
+[out#0/rawvideo @ 000002188611e300] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000002188611e300] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000002188611e300] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000002188611e300] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000204d6631800] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000204d65aef80] Error muxing a packet
+[out#0/rawvideo @ 00000204d65aef80] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000204d65aef80] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000204d65aef80] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000204d65aef80] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000002d6262db7c0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000002d62424fa00] Error muxing a packet
+[out#0/rawvideo @ 000002d62424fa00] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000002d62424fa00] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000002d62424fa00] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000002d62424fa00] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000002582cb30d80] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000002582aa90b00] Error muxing a packet
+[out#0/rawvideo @ 000002582aa90b00] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000002582aa90b00] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000002582aa90b00] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000002582aa90b00] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000222be7bbd00] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000222bc72d800] Error muxing a packet
+[out#0/rawvideo @ 00000222bc72d800] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000222bc72d800] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000222bc72d800] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000222bc72d800] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000118d0ba78c0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000118d0adf700] Error muxing a packet
+[out#0/rawvideo @ 00000118d0adf700] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000118d0adf700] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000118d0adf700] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000118d0adf700] Error closing file: Invalid argument
+{'fps_native': 59.94, 'duration_s': 52.117, 'tracked_from_s': 19.607, 'tracked_to_s': 48.793, 'video': '20261130_193325.mp4', 'flight': 'route_193335', 'frames': 876, 'bead_found': 0.838, 'clock_offset_s': -2.384, 'r_all': 0.85, 'r': 0.915, 'outliers_dropped': 12, 'n': 719, 'rmse_deg': 2.616, 'camera_rms_deg': 6.501, 'gain': 0.681, 'view_azimuth_deg': -9.842, 'within_2sigma': 0.409, 'r_theta_x_only': 0.886}
+[vost#0:0/rawvideo @ 000001d6c8683340] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001d6c85ffd80] Error muxing a packet
+[out#0/rawvideo @ 000001d6c85ffd80] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001d6c85ffd80] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001d6c85ffd80] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001d6c85ffd80] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 0000022ae654e1c0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 0000022ae647ff80] Error muxing a packet
+[out#0/rawvideo @ 0000022ae647ff80] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 0000022ae647ff80] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 0000022ae647ff80] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 0000022ae647ff80] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001a06b2ff680] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001a06924f100] Error muxing a packet
+[out#0/rawvideo @ 000001a06924f100] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001a06924f100] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001a06924f100] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001a06924f100] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001a1ecb8e740] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001a1eac00880] Error muxing a packet
+[out#0/rawvideo @ 000001a1eac00880] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001a1eac00880] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001a1eac00880] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001a1eac00880] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000281404d5600] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000002814040f700] Error muxing a packet
+[out#0/rawvideo @ 000002814040f700] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000002814040f700] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000002814040f700] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000002814040f700] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000001c844ec6540] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000001c844e12580] Error muxing a packet
+[out#0/rawvideo @ 000001c844e12580] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000001c844e12580] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000001c844e12580] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000001c844e12580] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 000002a0e5ee63c0] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 000002a0e5e3f840] Error muxing a packet
+[out#0/rawvideo @ 000002a0e5e3f840] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 000002a0e5e3f840] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 000002a0e5e3f840] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 000002a0e5e3f840] Error closing file: Invalid argument
+[vost#0:0/rawvideo @ 00000223a93b4780] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/rawvideo @ 00000223a9330640] Error muxing a packet
+[out#0/rawvideo @ 00000223a9330640] Task finished with error code: -22 (Invalid argument)
+[out#0/rawvideo @ 00000223a9330640] Terminating thread with return code -22 (Invalid argument)
+[out#0/rawvideo @ 00000223a9330640] Error writing trailer: Invalid argument
+[out#0/rawvideo @ 00000223a9330640] Error closing file: Invalid argument
+{'fps_native': 59.94, 'duration_s': 39.295, 'tracked_from_s': 4.395, 'tracked_to_s': 36.656, 'video': '20261130_194331.mp4', 'flight': 'route_194326', 'frames': 968, 'bead_found': 0.436, 'clock_offset_s': -1.826, 'r_all': 0.444, 'r': 0.896, 'outliers_dropped': 46, 'n': 376, 'rmse_deg': 2.287, 'camera_rms_deg': 5.152, 'gain': 0.706, 'view_azimuth_deg': -10.916, 'within_2sigma': 0.521, 'r_theta_x_only': 0.884}

@@ -16,6 +16,9 @@ from .routes import RouteSpec
 
 def peak_acceleration(route: RouteSpec, samples: int = 4001) -> float:
     """Max |commanded acceleration| over the same grid as ``RouteSpec.peak_acceleration``."""
+    legs = getattr(route, "legs", None)
+    if legs is not None:  # round trip: the legs never overlap, the hold has no acceleration
+        return max(peak_acceleration(leg, samples) for leg in legs)
     ts = np.linspace(0.0, route.total_duration, samples)
     d = np.subtract(route.goal, route.start)
     T = route.duration

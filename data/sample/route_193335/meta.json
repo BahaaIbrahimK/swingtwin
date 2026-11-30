@@ -1,0 +1,374 @@
+{
+  "source": "crazyflie",
+  "uri": "radio://0/80/2M/E7E7E7E703",
+  "script": "fly_route.py",
+  "protocol_t0_cf_s": 81.741,
+  "commands": [
+    {
+      "t_cf_ms": 60109,
+      "t_host_s": 1796056418.115125,
+      "type": "controller",
+      "value": "1"
+    },
+    {
+      "t_cf_ms": 62612,
+      "t_host_s": 1796056420.6175563,
+      "type": "estimate_checked",
+      "reset": false
+    },
+    {
+      "t_cf_ms": 62612,
+      "t_host_s": 1796056420.6175563,
+      "type": "origin",
+      "x": -0.019728879369795324,
+      "y": 0.04504992861300707,
+      "z": 0.6863198602199554
+    },
+    {
+      "t_cf_ms": 62612,
+      "t_host_s": 1796056420.7112486,
+      "type": "upload_trajectory",
+      "n_pieces": 11,
+      "bytes": 1452
+    },
+    {
+      "t_cf_ms": 63082,
+      "t_host_s": 1796056421.0866864,
+      "type": "define_trajectory",
+      "trajectory_id": 1,
+      "offset": 0,
+      "n_pieces": 11
+    },
+    {
+      "t_cf_ms": 63089,
+      "t_host_s": 1796056421.0934873,
+      "type": "supervisor_check",
+      "state": [],
+      "need_armed": false
+    },
+    {
+      "t_cf_ms": 63089,
+      "t_host_s": 1796056421.0934873,
+      "type": "arm"
+    },
+    {
+      "t_cf_ms": 64102,
+      "t_host_s": 1796056422.1070704,
+      "type": "supervisor_check",
+      "state": [
+        "armed"
+      ],
+      "need_armed": true
+    },
+    {
+      "t_cf_ms": 64102,
+      "t_host_s": 1796056422.1070704,
+      "type": "takeoff",
+      "height": 1.5,
+      "duration_s": 2.5
+    },
+    {
+      "t_cf_ms": 81741,
+      "t_host_s": 1796056439.7400334,
+      "type": "start_trajectory",
+      "trajectory_id": 1,
+      "time_scale": 1.0,
+      "relative_position": false
+    },
+    {
+      "t_cf_ms": 89351,
+      "t_host_s": 1796056447.3483577,
+      "type": "go_to",
+      "x": -0.019728879369795324,
+      "y": 0.04504992861300707,
+      "z": 1.5,
+      "yaw": 0.0,
+      "duration_s": 1.904251672383257,
+      "source": "twin",
+      "reason": "swing_guard",
+      "note": {
+        "t": 89.33199999999468,
+        "phase": "back",
+        "metric_deg": 35.069726014359475,
+        "limit_deg": 35.0,
+        "remaining_leg_s": 0.9521258361916285
+      }
+    },
+    {
+      "t_cf_ms": 95292,
+      "t_host_s": 1796056453.2930691,
+      "type": "land",
+      "height": 0.6863198602199554,
+      "duration_s": 3.2547205591201784
+    },
+    {
+      "t_cf_ms": 99582,
+      "t_host_s": 1796056457.5803466,
+      "type": "stop"
+    }
+  ],
+  "protocol": {
+    "name": "route",
+    "commands": [
+      {
+        "t_cf_ms": 60109,
+        "t_host_s": 1796056418.115125,
+        "type": "controller",
+        "value": "1"
+      },
+      {
+        "t_cf_ms": 62612,
+        "t_host_s": 1796056420.6175563,
+        "type": "estimate_checked",
+        "reset": false
+      },
+      {
+        "t_cf_ms": 62612,
+        "t_host_s": 1796056420.6175563,
+        "type": "origin",
+        "x": -0.019728879369795324,
+        "y": 0.04504992861300707,
+        "z": 0.6863198602199554
+      },
+      {
+        "t_cf_ms": 62612,
+        "t_host_s": 1796056420.7112486,
+        "type": "upload_trajectory",
+        "n_pieces": 11,
+        "bytes": 1452
+      },
+      {
+        "t_cf_ms": 63082,
+        "t_host_s": 1796056421.0866864,
+        "type": "define_trajectory",
+        "trajectory_id": 1,
+        "offset": 0,
+        "n_pieces": 11
+      },
+      {
+        "t_cf_ms": 63089,
+        "t_host_s": 1796056421.0934873,
+        "type": "supervisor_check",
+        "state": [],
+        "need_armed": false
+      },
+      {
+        "t_cf_ms": 63089,
+        "t_host_s": 1796056421.0934873,
+        "type": "arm"
+      },
+      {
+        "t_cf_ms": 64102,
+        "t_host_s": 1796056422.1070704,
+        "type": "supervisor_check",
+        "state": [
+          "armed"
+        ],
+        "need_armed": true
+      },
+      {
+        "t_cf_ms": 64102,
+        "t_host_s": 1796056422.1070704,
+        "type": "takeoff",
+        "height": 1.5,
+        "duration_s": 2.5
+      },
+      {
+        "t_cf_ms": 81741,
+        "t_host_s": 1796056439.7400334,
+        "type": "start_trajectory",
+        "trajectory_id": 1,
+        "time_scale": 1.0,
+        "relative_position": false
+      },
+      {
+        "t_cf_ms": 89351,
+        "t_host_s": 1796056447.3483577,
+        "type": "go_to",
+        "x": -0.019728879369795324,
+        "y": 0.04504992861300707,
+        "z": 1.5,
+        "yaw": 0.0,
+        "duration_s": 1.904251672383257,
+        "source": "twin",
+        "reason": "swing_guard",
+        "note": {
+          "t": 89.33199999999468,
+          "phase": "back",
+          "metric_deg": 35.069726014359475,
+          "limit_deg": 35.0,
+          "remaining_leg_s": 0.9521258361916285
+        }
+      },
+      {
+        "t_cf_ms": 95292,
+        "t_host_s": 1796056453.2930691,
+        "type": "land",
+        "height": 0.6863198602199554,
+        "duration_s": 3.2547205591201784
+      },
+      {
+        "t_cf_ms": 99582,
+        "t_host_s": 1796056457.5803466,
+        "type": "stop"
+      }
+    ],
+    "windows": {
+      "trip": [
+        [
+          0.0,
+          8.543125836186308
+        ]
+      ],
+      "out": [
+        [
+          0.0,
+          1.7715629180931538
+        ]
+      ],
+      "release": [
+        [
+          1.7715629180931538,
+          6.771562918093154
+        ]
+      ],
+      "back": [
+        [
+          6.771562918093154,
+          8.543125836186308
+        ]
+      ]
+    }
+  },
+  "note": "DEMO for poster/video: 4 g on 20.5 cm, plan from 29 Nov identification (18 cm), loiter 5 s",
+  "video": "",
+  "flight_plan": {
+    "go": true,
+    "reasons": [
+      "GO: thrust margin: F_max / ((m_q + m_p + 2 sigma) g) = 0.80 N / ((42.0 + 4.70 + 2 x 0.73) g x g) = 1.694 >= n_min = 1.50 (max payload 10.92 g); route zvd in 1 s, P(exceed) = 0.000, E[delivery] = 9.03 s"
+    ],
+    "best_admissible": {
+      "shaper": "zvd",
+      "duration_s": 1.0,
+      "p_exceed": 0.0,
+      "confirm_p_exceed": null,
+      "expected_delivery_s": 9.031875000000001,
+      "p95_delivery_s": 9.040000000000001,
+      "release_swing_p50_deg": 9.518474102440022,
+      "release_swing_p95_deg": 9.698101146449646
+    },
+    "route": {
+      "start": [
+        0.0,
+        0.0,
+        1.5
+      ],
+      "goal": [
+        0.0,
+        0.0,
+        1.5
+      ],
+      "duration_s": 1.0,
+      "shaper": "zvd",
+      "omega_n_rad_s": 8.158838893371717,
+      "zeta": 0.06138702319002213,
+      "yaw_rad": 0.0,
+      "total_duration_s": 8.543125836186308,
+      "peak_accel_mps2": 1.8124003412369207,
+      "kind": "round_trip",
+      "via": [
+        0.75,
+        0.0,
+        1.5
+      ],
+      "hold_s": 5.0,
+      "release_window_s": [
+        1.7715629180931538,
+        6.771562918093154
+      ]
+    },
+    "p_exceed": 0.0,
+    "expected_delivery_s": 9.031875000000001,
+    "p95_delivery_s": 9.040000000000001,
+    "thrust_to_weight": 1.6936973608849697,
+    "thrust_ok": true,
+    "max_payload_mass_g": 10.91535769442604,
+    "design": {
+      "method": "closed_loop",
+      "omega_n_rad_s": 8.158838893371717,
+      "zeta": 0.06138702319002213,
+      "damped_period_s": 0.7715629180931538,
+      "note": "fitted to the twin's 8 s closed-loop free swing at the belief mean (fit rms 0.038 deg)"
+    },
+    "belief": {
+      "mass": 0.004697831648322019,
+      "mass_std": 0.0007254676019884761,
+      "length": 0.167484597430317,
+      "length_std": 0.0034558290289006402,
+      "damping": 0.45398822839806635,
+      "damping_std": 0.10090958994622033
+    },
+    "settings": {
+      "swing_limit_deg": 10.0,
+      "confidence": 0.95,
+      "a_max": 2.0,
+      "n_min": 1.5,
+      "f_max_n": 0.8,
+      "durations": [
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2.0,
+        2.25,
+        2.5,
+        2.75,
+        3.0,
+        3.25,
+        3.5,
+        3.75,
+        4.0
+      ],
+      "shapers": [
+        "none",
+        "zv",
+        "zvd"
+      ],
+      "n_samples": 32,
+      "seed": 2026,
+      "vehicle_mass_kg": 0.042,
+      "screened": true,
+      "confirm_samples": null,
+      "forecaster": "SimulationForecaster",
+      "confirm_forecaster": null,
+      "fallback": null,
+      "task": "round_trip",
+      "hold_s": 5.0
+    },
+    "n_candidates": 42,
+    "n_forecast": 1
+  },
+  "script_kind": "route",
+  "host_takeoff_local": "19:33:36",
+  "host_takeoff_epoch_s": 1796056416.0936928,
+  "origin": [
+    -0.019728879369795324,
+    0.04504992861300707,
+    0.6863198602199554
+  ],
+  "inside": {
+    "max_xy_m": 0.75,
+    "min_z_m": 1.5,
+    "max_z_m": 1.5
+  },
+  "guard_action": {
+    "action": "slow",
+    "t": 89.33199999999468,
+    "phase": "back",
+    "metric_deg": 35.069726014359475,
+    "limit_deg": 35.0,
+    "remaining_leg_s": 0.9521258361916285,
+    "first_duration_s": 1.904251672383257
+  }
+}

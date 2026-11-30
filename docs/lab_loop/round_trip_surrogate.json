@@ -1,0 +1,101 @@
+{
+ "cases": 1100,
+ "test_rows": 194,
+ "censored": 0,
+ "data_s": 4937.165295124054,
+ "fit_s": 14.798824548721313,
+ "sim_s_per_case_core": 17.934746620456625,
+ "accuracy": {
+  "none": {
+   "added_peak_deg": {
+    "n": 50,
+    "rmse": 0.4903232813326288,
+    "mae": 0.24160394601187427,
+    "max_abs": 2.080190227687904,
+    "r2": 0.9957168130257751,
+    "coverage_2sd": 0.92
+   },
+   "back_home_s": {
+    "n": 50,
+    "rmse": 0.2756267041066424,
+    "mae": 0.17585501379711277,
+    "max_abs": 0.8962203437500182,
+    "r2": 0.9391140802522777,
+    "coverage_2sd": 0.92
+   }
+  },
+  "zv": {
+   "added_peak_deg": {
+    "n": 70,
+    "rmse": 0.31713013390233113,
+    "mae": 0.14275647843352346,
+    "max_abs": 1.7984776397363404,
+    "r2": 0.9949252621146168,
+    "coverage_2sd": 0.8857142857142857
+   },
+   "back_home_s": {
+    "n": 70,
+    "rmse": 0.154090559482111,
+    "mae": 0.1011168618880245,
+    "max_abs": 0.38965102285442477,
+    "r2": 0.9866264138083234,
+    "coverage_2sd": 0.8
+   }
+  },
+  "zvd": {
+   "added_peak_deg": {
+    "n": 74,
+    "rmse": 0.05565262956679443,
+    "mae": 0.039325014003793846,
+    "max_abs": 0.21982049878623222,
+    "r2": 0.9995480103192933,
+    "coverage_2sd": 0.9459459459459459
+   },
+   "back_home_s": {
+    "n": 74,
+    "rmse": 0.06707471376223668,
+    "mae": 0.030651982699143633,
+    "max_abs": 0.42562665399929855,
+    "r2": 0.9974289563968334,
+    "coverage_2sd": 0.8918918918918919
+   }
+  }
+ },
+ "decision_check": [
+  {
+   "bead": "real 4 g (identify_164616)",
+   "exact": "zvd 1 s",
+   "surrogate": "zvd 1 s",
+   "agree": true,
+   "exact_s": 109.68988299369812,
+   "surrogate_s": 31.0538432598114,
+   "exact_trip_s": 6.031562500000001,
+   "surrogate_trip_s": 5.978862027916028,
+   "fallbacks": 0
+  },
+  {
+   "bead": "real 9 g (identify_170358)",
+   "exact": "zvd 1.25 s",
+   "surrogate": "zvd 1.25 s",
+   "agree": true,
+   "exact_s": 148.54487776756287,
+   "surrogate_s": 31.618966341018677,
+   "exact_trip_s": 6.348750000000001,
+   "surrogate_trip_s": 6.323264284930929,
+   "fallbacks": 0
+  },
+  {
+   "bead": "rehearsal 9 g (sim)",
+   "exact": "zvd 1.25 s",
+   "surrogate": "zvd 1.25 s",
+   "agree": true,
+   "exact_s": 162.43019008636475,
+   "surrogate_s": 1340.3170297145844,
+   "exact_trip_s": 6.4037500000000005,
+   "surrogate_trip_s": 6.4037500000000005,
+   "fallbacks": 33
+  }
+ ],
+ "limit_added_deg": 10.0,
+ "model": "docs/lab_loop/round_trip_surrogate.pkl"
+}

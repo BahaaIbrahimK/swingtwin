@@ -39,6 +39,10 @@ class SimOptions:
     noise: SensorNoise = field(default_factory=SensorNoise)
     thrust_scale: float = 1.0  # real motor thrust / firmware thrust model
     seed: int = 0
+    # Random horizontal force on the payload (rotor-wake turbulence), white, expressed as the
+    # intensity q (rad^2/s^3) of the swing angular acceleration it causes: the process noise
+    # the identification estimates on real flights. 0 = off (the model before lab session 2).
+    payload_turbulence_q: float = 0.0
 
 
 @dataclass
@@ -91,6 +95,13 @@ class FlightSimulator:
         self.ctl.initialize_hover(state, self.hover_thrust_command())
         self.omega_cmd = self.x[OMEGA].copy()
         self.setpoint = Setpoint(tuple(position), 0.0)
+        pay, q = self.config.payload, self.opt.payload_turbulence_q
+        if q < 0:
+            raise ValueError("payload_turbulence_q must be non-negative")
+        # force std per tick (held over the tick): m_p L sqrt(q / dt) gives a swing angular
+        # acceleration with white-noise intensity q
+        self._turb_std = (pay.mass * pay.cable_length * np.sqrt(q / self.dt)
+                          if pay is not None and q > 0 else 0.0)
 
     # ------------------------------------------------------------------ main loop
     def run(self, reference, duration: float) -> SimResult:
@@ -109,7 +120,11 @@ class FlightSimulator:
             self.tick += 1
             t = self.tick * self.dt
             x = self.x
-            _, aux = self.dyn.derivatives(x, self.omega_cmd)
+            ext = None
+            if self._turb_std:
+                fx, fy = self._turb_std * self.rng.normal(size=2)
+                ext = (None, None, (float(fx), float(fy), 0.0))
+            _, aux = self.dyn.derivatives(x, self.omega_cmd, ext)
             acc_g, gyro_dps = self.imu.update(aux.specific_force_body, x[W])
             state = self.est.update(x[P], x[V], x[Q])
             if self.tick % hl_every == 0:
@@ -135,7 +150,7 @@ class FlightSimulator:
                 truth.append(self._truth_row(t, x, aux.tension))
 
             min_tension = min(min_tension, aux.tension) if self.config.payload else min_tension
-            self.x, _ = rk4_step(self.dyn, x, self.omega_cmd, self.dt)
+            self.x, _ = rk4_step(self.dyn, x, self.omega_cmd, self.dt, ext)
 
         frames = {name: pd.DataFrame(rows, columns=[TIME_COL] + [v.name for v in BLOCKS[name]])
                   for name, rows in logs.items()}
