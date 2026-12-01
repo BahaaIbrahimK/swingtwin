@@ -70,7 +70,7 @@ band, against **0 of 8** before.
 | What | Result |
 |---|---|
 | Decision before take-off | GO (thrust-to-weight 1.59, payload limit 11.1 g); ZVD-shaped legs chosen, a faster plain route rejected (adds 11.1°, limit 10°) |
-| Live twin on the radio | **7 ms** latency (p95), **0** lost packets, dashboard live |
+| Live twin on the radio | **0** lost packets; estimate ready within **8 ms** (p95) of each packet's arrival on the laptop; dashboard live |
 | Forecast vs real flight | **6 of 7** 9 g peak swings at or below the forecast's 95th percentile (7 of 9 trips; the other two 0.5° and 0.8° above) |
 | Guard in flight | the swing hit the 35° ceiling on the way back: the twin **slowed the return by itself** (1.90 s instead of 0.95 s) and landed on the box |
 | Live twin vs a camera | median **r = 0.91** over 10 filmed flights, RMS difference 1.4–4.1° |
